@@ -5,10 +5,10 @@ import type { ImageMetadata } from 'astro';
 interface Props {
   illustrated?: boolean;
   description?: string;
-  preserveFraming?: boolean;
+  landscapeFrames?: boolean;
   photos: [ImageMetadata, ImageMetadata];
 }
-const { photos, illustrated = false, description, preserveFraming = false } = Astro.props;
+const { photos, illustrated = false, description, landscapeFrames = false } = Astro.props;
 const labels = ['До', 'Після'];
 const portrait = photos.every((photo) => photo.height > photo.width);
 ---
@@ -17,15 +17,17 @@ const portrait = photos.every((photo) => photo.height > photo.width);
   <div class="labels text-heading-4" aria-hidden="true">
     {labels.map((label) => <span>{label}</span>)}
   </div>
-  <div class:list={['photos', { 'photos--portrait': portrait, 'photos--contain': preserveFraming }]}>
+  <div class:list={['photos', { 'photos--portrait': portrait, 'photos--framed': landscapeFrames }]}>
     {photos.map((photo, index) => (
-      <Image
-        src={photo}
-        alt={labels[index]}
-        widths={[360, 640, 1000]}
-        sizes="(max-width: 809.98px) calc((100vw - 48px) / 2), 25vw"
-        format="webp"
-      />
+      <div class="photo-frame">
+        <Image
+          src={photo}
+          alt={labels[index]}
+          widths={[360, 640, 1000]}
+          sizes="(max-width: 809.98px) calc((100vw - 48px) / 2), 25vw"
+          format="webp"
+        />
+      </div>
     ))}
   </div>
   {(description || illustrated) && (
@@ -45,30 +47,38 @@ const portrait = photos.every((photo) => photo.height > photo.width);
   .labels {
     margin-bottom: 8px;
   }
-  .photos img {
-    width: 100%;
+  .photo-frame {
+    overflow: hidden;
     aspect-ratio: 2 / 1;
-    object-fit: cover;
-    object-position: center 42%;
     border-radius: 32px;
   }
-  .photos--portrait img {
+  .photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  .photos--portrait .photo-frame {
     aspect-ratio: 7 / 10;
   }
-  .photos--portrait img,
-  .photos--contain img {
+  .photos--portrait img {
     object-fit: contain;
     background: var(--color-almost-black);
   }
-  .photos--contain:not(.photos--portrait) img {
+  .photos--framed .photo-frame {
     aspect-ratio: 3 / 2;
+  }
+  .photos--framed img {
+    object-fit: cover;
+    object-position: center;
   }
   figcaption {
     margin-top: 20px;
   }
 
   @media (max-width: 809.98px) {
-    .photos img {
+    .photo-frame {
       border-radius: 24px;
     }
   }

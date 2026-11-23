@@ -48,7 +48,7 @@ export interface ServiceLanding {
   illustratedComparison?: boolean;
   comparisonDescription?: string;
   photos?: [ImageMetadata, ImageMetadata];
-  photoPairs?: [ImageMetadata, ImageMetadata][];
+  photoPairs?: [ImageMetadata, ImageMetadata, string?][];
 }
 
 const consultation = 'Консультація лікаря-стоматолога';
@@ -83,11 +83,11 @@ export const caries: ServiceLanding = {
   doctors: ['motorna', 'sofia'],
   doctorIntro: 'Лікування карієсу та естетичні реставрації — серед напрямів роботи наших лікарок.',
   photoPairs: [
-    [caries1Before, caries1After],
-    [caries2Before, caries2After],
+    [caries1Before, caries1After, 'Реставрація 28 зубів'],
+    [caries2Before, caries2After, 'Ендодонтичне лікування з відновленням анатомічної форми зуба за один візит'],
     [caries3Before, caries3After],
-    [caries4Before, caries4After],
-    [caries5Before, caries5After],
+    [caries4Before, caries4After, 'Реставрація фотополімером'],
+    [caries5Before, caries5After, 'Пряма фотополімерна реставрація із закриттям діастеми'],
   ],
   faq: cariesFaq,
 };
@@ -203,8 +203,8 @@ export const hygiene: ServiceLanding = {
   doctors: ['sofia'],
   doctorIntro: 'Лікарка оцінить стан ясен, проведе гігієну й підкаже, як підтримувати результат вдома.',
   photoPairs: [
-    [hygiene1Before, hygiene1After],
-    [hygiene2Before, hygiene2After],
+    [hygiene1Before, hygiene1After, 'Професійна гігієна'],
+    [hygiene2Before, hygiene2After, 'Професійна гігієна — видалення нальоту Прістлі'],
   ],
   faq: [
     { question: 'Чистка і відбілювання — це одне й те саме?', answer: 'Під час чистки прибираємо відкладення та поверхневі пігменти. Відбілювання окремо змінює відтінок зубів.' },

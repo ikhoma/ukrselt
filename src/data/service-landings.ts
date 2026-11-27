@@ -11,6 +11,12 @@ import implantFirst from '../assets/services/cases/implant-1.webp';
 import implantSecond from '../assets/services/cases/implant-2.webp';
 import crownsFirst from '../assets/services/cases/crowns-1.webp';
 import crownsSecond from '../assets/services/cases/crowns-2.webp';
+import implantStraumannBefore from '../assets/services/cases/implant-straumann-before.webp';
+import implantStraumannAfter from '../assets/services/cases/implant-straumann-after.webp';
+import crownsEmax1Before from '../assets/services/cases/crowns-emax-1-before.webp';
+import crownsEmax1After from '../assets/services/cases/crowns-emax-1-after.webp';
+import crownsEmax2Before from '../assets/services/cases/crowns-emax-2-before.webp';
+import crownsEmax2After from '../assets/services/cases/crowns-emax-2-after.webp';
 import veneersFirst from '../assets/services/cases/veneers-1.webp';
 import veneersSecond from '../assets/services/cases/veneers-2.webp';
 
@@ -118,6 +124,8 @@ export const implantation: ServiceLanding = {
   doctorIntro: 'На консультації лікар допоможе обрати спосіб відновлення зуба й пояснить, які етапи потрібні саме вам.',
   photos: [implantFirst, implantSecond],
   comparisonDescription: 'Кадр «До» згенеровано для макета.',
+  // Кейс клініки (batch 2, 27.11), без проміжного етапу (рішення Івана): до → після.
+  photoPairs: [[implantStraumannBefore, implantStraumannAfter, 'Стертість зубів, суглобові розлади, відсутність зубів нижньої щелепи. Імпланти Straumann у бокових ділянках з латералізацією нижньощелепного нерва; верхня щелепа — металокерамічні конструкції, нижні фронтальні зуби відновлені фотополімерами, нижні бокові — цирконій на імплантах.']],
   faq: [
     { question: 'Початкова ціна включає коронку?', answer: 'Початкова сума стосується встановлення імпланта. Коронку, абатмент і потрібні додаткові процедури розраховуємо окремо.' },
     { question: 'Що робити, якщо кістки недостатньо?', answer: 'Лікар оцінить ділянку на обстеженні та пояснить, яка підготовка або інший варіант відновлення підійде.' },
@@ -147,6 +155,12 @@ export const crowns: ServiceLanding = {
   doctorIntro: 'На консультації лікар оцінить опорні зуби та прикус і пояснить, які конструкції можна розглянути.',
   photos: [crownsFirst, crownsSecond],
   comparisonDescription: 'Естетична реставрація, встановлення пломб, відбілювання зубів, ортодонтичне лікування брекетами та імплантація зубів.',
+  // Кейс клініки (batch 2, 27.11): «До лікування: стертість зубів, неврологічні болі, суглобовий розлад. Після: реабілітація конструкціями e-max».
+  photoPairs: [
+    [crownsEmax1Before, crownsEmax1After, 'Стертість зубів, неврологічні болі, суглобовий розлад. Реабілітація конструкціями e-max, неврологічні суглобові розлади ліквідовано.'],
+    [crownsEmax2Before, crownsEmax2After],
+    [implantStraumannBefore, implantStraumannAfter, 'Стертість зубів, суглобові розлади, відсутність зубів нижньої щелепи. Імпланти Straumann у бокових ділянках з латералізацією нижньощелепного нерва; верхня щелепа — металокерамічні конструкції, нижні фронтальні зуби відновлені фотополімерами, нижні бокові — цирконій на імплантах.'],
+  ],
   faq: [
     { question: 'Як обрати матеріал коронки?', answer: 'Лікар врахує розташування зуба, навантаження під час жування та бажаний вигляд.' },
     { question: 'Чи можна замінити стару коронку?', answer: 'Таку можливість оцінюємо на огляді. План залежить від стану зуба під коронкою та ясен.' },

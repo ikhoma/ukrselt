@@ -7,18 +7,32 @@ import prostheticsHero from '../assets/services/orthopedics.png';
 import hygieneHero from '../assets/services/hygiene.png';
 import hygieneExam from '../assets/services/hygiene-exam.png';
 import diagnosticsImage from '../assets/services/endodontics.png';
-import implantFirst from '../assets/services/cases/implant-1.webp';
-import implantSecond from '../assets/services/cases/implant-2.webp';
-import crownsFirst from '../assets/services/cases/crowns-1.webp';
-import crownsSecond from '../assets/services/cases/crowns-2.webp';
 import implantStraumannBefore from '../assets/services/cases/implant-straumann-before.webp';
 import implantStraumannAfter from '../assets/services/cases/implant-straumann-after.webp';
+import implantBarBefore from '../assets/services/cases/implant-bar-before.webp';
+import implantBarAfter from '../assets/services/cases/implant-bar-after.webp';
+import implantBarStage1 from '../assets/services/cases/implant-bar-stage-1.webp';
+import implantBarStage2 from '../assets/services/cases/implant-bar-stage-2.webp';
+import implantBarStage3 from '../assets/services/cases/implant-bar-stage-3.webp';
+import implantBarStage4 from '../assets/services/cases/implant-bar-stage-4.webp';
+import implantBarStage5 from '../assets/services/cases/implant-bar-stage-5.webp';
+import implantTotalBefore from '../assets/services/cases/implant-total-before.webp';
+import implantTotalAfter from '../assets/services/cases/implant-total-after.webp';
+import implantTotalStage1 from '../assets/services/cases/implant-total-stage-1.webp';
+import implantTotalStage2 from '../assets/services/cases/implant-total-stage-2.webp';
+import implantStraumannStage1 from '../assets/services/cases/implant-straumann-stage-1.webp';
+import implantStraumannStage2 from '../assets/services/cases/implant-straumann-stage-2.webp';
+import implantStraumannStage3 from '../assets/services/cases/implant-straumann-stage-3.webp';
+import caries6Before from '../assets/services/cases/caries-6-before.webp';
+import caries6After from '../assets/services/cases/caries-6-after.webp';
+import veneersEmaxBefore from '../assets/services/cases/veneers-emax-before.webp';
+import veneersEmaxAfter from '../assets/services/cases/veneers-emax-after.webp';
+import crownsTmjBefore from '../assets/services/cases/crowns-tmj-before.webp';
+import crownsTmjAfter from '../assets/services/cases/crowns-tmj-after.webp';
 import crownsEmax1Before from '../assets/services/cases/crowns-emax-1-before.webp';
 import crownsEmax1After from '../assets/services/cases/crowns-emax-1-after.webp';
 import crownsEmax2Before from '../assets/services/cases/crowns-emax-2-before.webp';
 import crownsEmax2After from '../assets/services/cases/crowns-emax-2-after.webp';
-import veneersFirst from '../assets/services/cases/veneers-1.webp';
-import veneersSecond from '../assets/services/cases/veneers-2.webp';
 
 import caries1Before from '../assets/services/cases/caries-1-before.webp';
 import caries1After from '../assets/services/cases/caries-1-after.webp';
@@ -54,8 +68,11 @@ export interface ServiceLanding {
   illustratedComparison?: boolean;
   comparisonDescription?: string;
   photos?: [ImageMetadata, ImageMetadata];
-  photoPairs?: [ImageMetadata, ImageMetadata, string?][];
+  /** До, після, підпис, етапи (показуються згорнутими під кнопкою «Етапи лікування»). */
+  photoPairs?: [ImageMetadata, ImageMetadata, string?, CaseStage[]?][];
 }
+
+export type CaseStage = { src: ImageMetadata; caption?: string };
 
 const consultation = 'Консультація лікаря-стоматолога';
 const diagnostics = 'Цифрова дентальна діагностика';
@@ -89,11 +106,13 @@ export const caries: ServiceLanding = {
   doctors: ['motorna', 'sofia'],
   doctorIntro: 'Лікування карієсу та естетичні реставрації — серед напрямів роботи наших лікарок.',
   photoPairs: [
+    // Док 4 клініки (01.12): без підготовчого етапу (імпланти, вуздечка) — на сторінці карієсу лише до/після.
+    [caries6Before, caries6After, 'Глибокий прикус, стертість зубів. Реабілітація прикусу фотополімерною реставрацією'],
     [caries1Before, caries1After, 'Реставрація 28 зубів'],
     [caries2Before, caries2After, 'Ендодонтичне лікування з відновленням анатомічної форми зуба за один візит'],
-    [caries3Before, caries3After],
     [caries4Before, caries4After, 'Реставрація фотополімером'],
     [caries5Before, caries5After, 'Пряма фотополімерна реставрація із закриттям діастеми'],
+    [caries3Before, caries3After],
   ],
   faq: cariesFaq,
 };
@@ -122,10 +141,25 @@ export const implantation: ServiceLanding = {
   ],
   doctors: ['servinsky', 'khodakov'],
   doctorIntro: 'На консультації лікар допоможе обрати спосіб відновлення зуба й пояснить, які етапи потрібні саме вам.',
-  photos: [implantFirst, implantSecond],
-  comparisonDescription: 'Кадр «До» згенеровано для макета.',
-  // Кейс клініки (batch 2, 27.11), без проміжного етапу (рішення Івана): до → після.
-  photoPairs: [[implantStraumannBefore, implantStraumannAfter, 'Стертість зубів, суглобові розлади, відсутність зубів нижньої щелепи. Імпланти Straumann у бокових ділянках з латералізацією нижньощелепного нерва; верхня щелепа — металокерамічні конструкції, нижні фронтальні зуби відновлені фотополімерами, нижні бокові — цирконій на імплантах.']],
+  // Кейси клініки (27.11, 01.12). Згенерований приклад прибрано, коли з'явились реальні кейси.
+  photoPairs: [
+    [implantTotalBefore, implantTotalAfter, 'Рухомі зуби, видалення з імплантацією. Тотальна реабілітація на верхній та нижній щелепі', [
+      { src: implantTotalStage1, caption: 'Імплантація на нижній щелепі' },
+      { src: implantTotalStage2, caption: 'Імплантація верхньої щелепи на мультиюнітах' },
+    ]],
+    [implantBarBefore, implantBarAfter, 'Рухомі передні зуби, у бокових ділянках відсутні. Верхня щелепа — частково знімний протез, нижня — умовно знімний протез на металевій балці з фіксацією на чотирьох імплантах', [
+      { src: implantBarStage1, caption: 'Ортопедична робота на чотирьох імплантах одномоментно з видаленням та постановкою тимчасових конструкцій' },
+      { src: implantBarStage2 },
+      { src: implantBarStage3, caption: 'Умовно знімний протез на балці з фіксацією на чотирьох імплантах' },
+      { src: implantBarStage4 },
+      { src: implantBarStage5 },
+    ]],
+    [implantStraumannBefore, implantStraumannAfter, 'Стертість зубів, суглобові розлади, відсутність зубів нижньої щелепи. Імпланти Straumann у бокових ділянках з латералізацією нижньощелепного нерва; верхня щелепа — металокерамічні конструкції, нижні фронтальні зуби відновлені фотополімерами, нижні бокові — цирконій на імплантах.', [
+      { src: implantStraumannStage1, caption: 'До лікування' },
+      { src: implantStraumannStage2, caption: 'Тимчасова оклюзійна реабілітація. Встановлення імплантів системи Straumann у бокових ділянках з латералізацією нижньощелепного нерва' },
+      { src: implantStraumannStage3 },
+    ]],
+  ],
   faq: [
     { question: 'Початкова ціна включає коронку?', answer: 'Початкова сума стосується встановлення імпланта. Коронку, абатмент і потрібні додаткові процедури розраховуємо окремо.' },
     { question: 'Що робити, якщо кістки недостатньо?', answer: 'Лікар оцінить ділянку на обстеженні та пояснить, яка підготовка або інший варіант відновлення підійде.' },
@@ -153,13 +187,16 @@ export const crowns: ServiceLanding = {
   ],
   doctors: ['servinsky'],
   doctorIntro: 'На консультації лікар оцінить опорні зуби та прикус і пояснить, які конструкції можна розглянути.',
-  photos: [crownsFirst, crownsSecond],
-  comparisonDescription: 'Естетична реставрація, встановлення пломб, відбілювання зубів, ортодонтичне лікування брекетами та імплантація зубів.',
   // Кейс клініки (batch 2, 27.11): «До лікування: стертість зубів, неврологічні болі, суглобовий розлад. Після: реабілітація конструкціями e-max».
   photoPairs: [
     [crownsEmax1Before, crownsEmax1After, 'Стертість зубів, неврологічні болі, суглобовий розлад. Реабілітація конструкціями e-max, неврологічні суглобові розлади ліквідовано.'],
     [crownsEmax2Before, crownsEmax2After, 'Стертість зубів, неврологічні болі, суглобовий розлад. Реабілітація конструкціями e-max, неврологічні суглобові розлади ліквідовано.'],
-    [implantStraumannBefore, implantStraumannAfter, 'Стертість зубів, суглобові розлади, відсутність зубів нижньої щелепи. Імпланти Straumann у бокових ділянках з латералізацією нижньощелепного нерва; верхня щелепа — металокерамічні конструкції, нижні фронтальні зуби відновлені фотополімерами, нижні бокові — цирконій на імплантах.'],
+    [implantStraumannBefore, implantStraumannAfter, 'Стертість зубів, суглобові розлади, відсутність зубів нижньої щелепи. Імпланти Straumann у бокових ділянках з латералізацією нижньощелепного нерва; верхня щелепа — металокерамічні конструкції, нижні фронтальні зуби відновлені фотополімерами, нижні бокові — цирконій на імплантах.', [
+      { src: implantStraumannStage1, caption: 'До лікування' },
+      { src: implantStraumannStage2, caption: 'Тимчасова оклюзійна реабілітація. Встановлення імплантів системи Straumann у бокових ділянках з латералізацією нижньощелепного нерва' },
+      { src: implantStraumannStage3 },
+    ]],
+    [crownsTmjBefore, crownsTmjAfter, 'Скарги на болісне відкривання рота. Реабілітація суглобів, оклюзійна реконструкція верхньої та нижньої щелепи'],
   ],
   faq: [
     { question: 'Як обрати матеріал коронки?', answer: 'Лікар врахує розташування зуба, навантаження під час жування та бажаний вигляд.' },
@@ -188,8 +225,7 @@ export const veneers: ServiceLanding = {
   ],
   doctors: ['servinsky'],
   doctorIntro: 'На огляді лікар пояснить, чи можна досягти бажаних змін вінірами і які є варіанти для ваших зубів.',
-  photos: [veneersFirst, veneersSecond],
-  illustratedComparison: true,
+  photoPairs: [[veneersEmaxBefore, veneersEmaxAfter, 'Тотальна реабілітація зубощелепної системи та оклюзійних співвідношень вкладками та вінірами e-max']],
   faq: [
     { question: 'Чи підходять вініри для моїх зубів?', answer: 'Це залежить від стану емалі, ясен і прикусу. Лікар оцінить їх та обговорить доступні варіанти.' },
     { question: 'Чи потрібна підготовка емалі?', answer: 'Обсяг підготовки залежить від положення й форми зубів та обраного плану. Його обговорюють до початку роботи.' },

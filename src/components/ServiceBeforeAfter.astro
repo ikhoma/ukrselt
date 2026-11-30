@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -7,8 +7,16 @@ interface Props {
   description?: string;
   landscapeFrames?: boolean;
   photos: [ImageMetadata, ImageMetadata];
+  /** Проміжні кадри кейсу (рішення Івана 01.12): згорнуті за замовчуванням, розгортаються кнопкою. */
+  stages?: { src: ImageMetadata; caption?: string }[];
 }
-const { photos, illustrated = false, description, landscapeFrames = false } = Astro.props;
+const { photos, illustrated = false, description, landscapeFrames = false, stages = [] } = Astro.props;
+const stageItems = await Promise.all(
+  stages.map(async (s) => ({
+    ...s,
+    full: (await getImage({ src: s.src, width: Math.min(1600, s.src.width), format: 'webp' })).src,
+  })),
+);
 const labels = ['До', 'Після'];
 const portrait = photos.every((photo) => photo.height > photo.width);
 ---
@@ -35,7 +43,55 @@ const portrait = photos.every((photo) => photo.height > photo.width);
       {description ?? 'Згенерована ілюстрація для макета'}
     </figcaption>
   )}
+  {stageItems.length > 0 && (
+    <details class="stages">
+      <summary>
+        <span class="stages-show">Етапи лікування · {stageItems.length}</span>
+        <span class="stages-hide">Сховати етапи</span>
+        <span class="stages-icon" aria-hidden="true" />
+      </summary>
+      <ol class="stages-list">
+        {stageItems.map((s, i) => (
+          <li>
+            <a class="stage" href={s.full} data-lightbox data-caption={s.caption ?? ''}>
+              <span class="stage-frame">
+                <Image src={s.src} alt={s.caption ?? `Етап ${i + 1}`} widths={[320, 640]} sizes="(max-width: 809.98px) 45vw, 16vw" format="webp" loading="lazy" />
+              </span>
+              {s.caption && <span class="stage-caption">{s.caption}</span>}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )}
 </figure>
+
+<script>
+  // Перегляд кадру етапу на весь екран: один <dialog> на сторінку. Без JS посилання просто відкриває зображення.
+  const open = (href: string, caption: string) => {
+    let dlg = document.querySelector<HTMLDialogElement>('dialog.case-lightbox');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'case-lightbox';
+      dlg.innerHTML = '<button class="case-lightbox-close" type="button" aria-label="Закрити"></button><img alt="" /><p></p>';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', (e) => {
+        if (e.target === dlg || (e.target as HTMLElement).closest('.case-lightbox-close')) dlg!.close();
+      });
+    }
+    const img = dlg.querySelector('img')!;
+    img.src = href;
+    img.alt = caption;
+    dlg.querySelector('p')!.textContent = caption;
+    dlg.showModal();
+  };
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lightbox]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    open(a.href, a.dataset.caption ?? '');
+  });
+</script>
 
 <style>
   .labels,
@@ -77,9 +133,167 @@ const portrait = photos.every((photo) => photo.height > photo.width);
     margin-top: 20px;
   }
 
+  /* ── Етапи ── */
+  .stages {
+    margin-top: 20px;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 20px;
+    border: 1px solid rgba(254, 254, 254, 0.3);
+    border-radius: 48px;
+    list-style: none;
+    font-size: var(--text-body-size);
+    line-height: 24px;
+    color: var(--color-clean-white);
+    cursor: pointer;
+    transition: border-color var(--dur-hover) var(--ease-hover);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    border-color: var(--color-clean-white);
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--color-lighter-blue);
+    outline-offset: 4px;
+  }
+  .stages-hide,
+  .stages[open] .stages-show {
+    display: none;
+  }
+  .stages[open] .stages-hide {
+    display: inline;
+  }
+  .stages-icon {
+    position: relative;
+    width: 12px;
+    height: 12px;
+  }
+  .stages-icon::before,
+  .stages-icon::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 12px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform var(--dur-hover) var(--ease-hover);
+  }
+  .stages-icon::after {
+    transform: rotate(90deg);
+  }
+  .stages[open] .stages-icon::after {
+    transform: rotate(0deg);
+  }
+  .stages-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .stage-frame {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    border-radius: 20px;
+    background: var(--color-dark-grey);
+  }
+  .stage-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stage:hover .stage-frame img {
+    transform: scale(1.04);
+  }
+  .stage-caption {
+    font-size: var(--text-body-3-size);
+    line-height: 140%;
+    color: var(--text-body-color);
+  }
+
+  /* Лайтбокс створюється скриптом, тому стилі глобальні. */
+  :global(dialog.case-lightbox) {
+    max-width: min(1200px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--color-almost-black);
+    color: var(--color-clean-white);
+  }
+  :global(dialog.case-lightbox::backdrop) {
+    background: rgba(0, 0, 0, 0.8);
+  }
+  :global(dialog.case-lightbox img) {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 120px);
+    margin: 0 auto;
+    object-fit: contain;
+  }
+  :global(dialog.case-lightbox p) {
+    margin: 0;
+    padding: 16px 24px 20px;
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line-height);
+    color: var(--text-body-color);
+  }
+  :global(dialog.case-lightbox p:empty) {
+    display: none;
+  }
+  :global(.case-lightbox-close) {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(42, 42, 43, 0.7);
+    cursor: pointer;
+  }
+  :global(.case-lightbox-close::before),
+  :global(.case-lightbox-close::after) {
+    content: '';
+    position: absolute;
+    top: 23px;
+    left: 12px;
+    width: 24px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-clean-white);
+    transform: rotate(45deg);
+  }
+  :global(.case-lightbox-close::after) {
+    transform: rotate(-45deg);
+  }
+
   @media (max-width: 809.98px) {
     .photo-frame {
       border-radius: 24px;
+    }
+    .stages-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

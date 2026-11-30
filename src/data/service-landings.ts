@@ -23,6 +23,8 @@ import implantTotalStage2 from '../assets/services/cases/implant-total-stage-2.w
 import implantStraumannStage1 from '../assets/services/cases/implant-straumann-stage-1.webp';
 import implantStraumannStage2 from '../assets/services/cases/implant-straumann-stage-2.webp';
 import implantStraumannStage3 from '../assets/services/cases/implant-straumann-stage-3.webp';
+import caries6Before from '../assets/services/cases/caries-6-before.webp';
+import caries6After from '../assets/services/cases/caries-6-after.webp';
 import veneersEmaxBefore from '../assets/services/cases/veneers-emax-before.webp';
 import veneersEmaxAfter from '../assets/services/cases/veneers-emax-after.webp';
 import crownsTmjBefore from '../assets/services/cases/crowns-tmj-before.webp';
@@ -104,11 +106,13 @@ export const caries: ServiceLanding = {
   doctors: ['motorna', 'sofia'],
   doctorIntro: 'Лікування карієсу та естетичні реставрації — серед напрямів роботи наших лікарок.',
   photoPairs: [
+    // Док 4 клініки (01.12): без підготовчого етапу (імпланти, вуздечка) — на сторінці карієсу лише до/після.
+    [caries6Before, caries6After, 'Глибокий прикус, стертість зубів. Реабілітація прикусу фотополімерною реставрацією'],
     [caries1Before, caries1After, 'Реставрація 28 зубів'],
     [caries2Before, caries2After, 'Ендодонтичне лікування з відновленням анатомічної форми зуба за один візит'],
-    [caries3Before, caries3After],
     [caries4Before, caries4After, 'Реставрація фотополімером'],
     [caries5Before, caries5After, 'Пряма фотополімерна реставрація із закриттям діастеми'],
+    [caries3Before, caries3After],
   ],
   faq: cariesFaq,
 };

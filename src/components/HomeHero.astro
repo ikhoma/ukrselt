@@ -17,37 +17,18 @@ interface Props {
   h1: string;
   text: string;
   cta: string;
-  /** Акція в Hero (гілка feature/promo-block, рішення Івана 02.12): ?hero=a — плашка над заголовком (за замовчуванням),
-   *  ?hero=b — скляна картка, ?hero=none — без акції. Після кінця акції не показується. */
-  promo?: { endDate: string; heroPill: string; heroCardTitle: string; heroCardText: string; heroCardCta: string };
 }
-const { title, words, h1, text, cta, promo } = Astro.props;
-const promoEndsAt = promo ? new Date(`${promo.endDate}T24:00:00+02:00`) : null;
-const showPromo = !!promoEndsAt && Date.now() < promoEndsAt.getTime();
+const { title, words, h1, text, cta } = Astro.props;
 const locale = getLocale(Astro.url);
 import ButtonCta from './ButtonCta.astro';
 ---
 
-<section class="hero" data-hero-promo="a" data-promo-ends-at={showPromo ? promoEndsAt!.toISOString() : undefined}>
+<section class="hero">
   <div class="hero-image" data-parallax="0.1">
     <Image src={hero} alt="" widths={[780, 1440, 2048]} sizes="(max-width: 1199.98px) 300vw, 100vw" format="webp" loading="eager" fetchpriority="high" data-critical />
   </div>
   <Image class="overlay" src={overlay} alt="" widths={[1440]} sizes="100vw" format="webp" loading="eager" data-critical />
-  {showPromo && (
-    <div class="promo-card" data-hero-promo-card>
-      <p class="promo-card-badge">{promo!.heroPill.split(' · ')[0]}</p>
-      <p class="promo-card-title">{promo!.heroCardTitle}</p>
-      <p class="promo-card-text">{promo!.heroCardText}</p>
-      <ButtonCta size="m" data-booking-service="home/promo-hero">{promo!.heroCardCta}</ButtonCta>
-    </div>
-  )}
   <div class="title">
-    {showPromo && (
-      <a class="promo-pill" href={localizePath('/', locale) + '#book'} data-open-booking data-booking-service="home/promo-hero">
-        <span>{promo!.heroPill}</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      </a>
-    )}
     <h1 class="sr-only">{h1}</h1>
     <div class="heading" aria-hidden="true">
       <span class="lead-word">{title}</span>
@@ -63,16 +44,6 @@ import ButtonCta from './ButtonCta.astro';
     </div>
   </div>
 </section>
-
-<script>
-  // Варіант акції в Hero з адреси: ?hero=a | b | none (для порівняння наживо). Після кінця акції — без неї.
-  const heroEl = document.querySelector<HTMLElement>('[data-hero-promo]');
-  if (heroEl) {
-    const v = new URLSearchParams(location.search).get('hero');
-    const ends = heroEl.dataset.promoEndsAt ? new Date(heroEl.dataset.promoEndsAt).getTime() : 0;
-    heroEl.dataset.heroPromo = Date.now() >= ends ? 'none' : v === 'b' || v === 'none' ? v : 'a';
-  }
-</script>
 
 <style>
   .hero {
@@ -157,86 +128,9 @@ import ButtonCta from './ButtonCta.astro';
     color: #fdfdfe;
   }
 
-
-  /* Акція: за замовчуванням видно лише вибраний варіант. */
-  .promo-pill,
-  .promo-card {
-    display: none;
-  }
-  .hero[data-hero-promo='a'] .promo-pill {
-    display: inline-flex;
-  }
-  .hero[data-hero-promo='b'] .promo-card {
-    display: flex;
-  }
-  .promo-pill {
-    align-self: flex-start;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border: 1px solid var(--color-yellow);
-    border-radius: 48px;
-    background: rgba(42, 42, 43, 0.55);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    font-size: var(--text-body-3-size);
-    line-height: 1.3;
-    color: var(--color-yellow);
-    text-decoration: none;
-    transition: background-color var(--dur-hover) var(--ease-hover);
-  }
-  .promo-pill:hover {
-    background: rgba(42, 42, 43, 0.8);
-  }
-  .promo-pill svg {
-    flex: none;
-  }
-  /* Картка: «матоване сіре скло», як поле пошуку в прайсі. */
-  .promo-card {
-    position: absolute;
-    z-index: 2;
-    right: 80px;
-    bottom: 80px;
-    width: 360px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 32px;
-    border-radius: 40px;
-    background: rgba(50, 50, 52, 0.55);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-  .promo-card p {
-    margin: 0;
-  }
-  .promo-card-badge {
-    padding: 6px 12px;
-    border: 1px solid var(--color-yellow);
-    border-radius: 48px;
-    font-size: var(--text-body-3-size);
-    line-height: 1.3;
-    color: var(--color-yellow);
-  }
-  .promo-card-title {
-    font-size: var(--text-heading-4-size);
-    font-weight: var(--text-heading-4-weight);
-    line-height: var(--text-heading-4-line-height);
-    color: var(--color-clean-white);
-  }
-  .promo-card-text {
-    margin-bottom: 8px !important;
-    font-size: var(--text-body-size);
-    line-height: var(--text-body-line-height);
-    color: #fdfdfe;
-  }
-
   @media (max-width: 1439.98px) {
     .title {
       left: 32px;
-    }
-    .promo-card {
-      right: 32px;
     }
   }
   @media (max-width: 1199.98px) {
@@ -262,14 +156,6 @@ import ButtonCta from './ButtonCta.astro';
     .row {
       flex-direction: column;
     }
-    .promo-card {
-      top: 152px; /* під шапкою (TopBar 48 + навігація) */
-      bottom: auto;
-      right: 32px;
-      width: 320px;
-      padding: 24px;
-      border-radius: 32px;
-    }
     .text {
       width: auto;
     }
@@ -286,15 +172,6 @@ import ButtonCta from './ButtonCta.astro';
     .title {
       left: 15px;
       width: 321px;
-    }
-    .promo-card {
-      top: 136px; /* під шапкою телефона (TopBar 48 + навігація 80) */
-      left: 16px;
-      right: 16px;
-      width: auto;
-      gap: 8px;
-      padding: 20px;
-      border-radius: 28px;
     }
   }
 </style>

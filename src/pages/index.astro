@@ -11,6 +11,7 @@ import ButtonCta from '../components/ButtonCta.astro';
 import BookingOverlay from '../components/BookingOverlay.astro';
 import HomeShowcase from '../components/HomeShowcase.astro';
 import HomeServices from '../components/HomeServices.astro';
+import HomePromo from '../components/HomePromo.astro';
 import MediaSplit from '../components/MediaSplit.astro';
 import Lights from '../components/Lights.astro';
 import Testimonials from '../components/Testimonials.astro';
@@ -31,6 +32,7 @@ const team = (await getTeam(locale)).filter((p) => p.data.homePhoto).slice(0, 6)
 <PageLayout title={c.seo.title} description={c.seo.description} topBarDivider={false}>
   <Preloader slot="preloader" />
   <HomeHero title={c.hero.title} words={c.hero.words} h1={c.hero.h1} text={c.hero.text} cta={c.hero.cta} />
+  {c.promo && <HomePromo {...c.promo} priceHref={localizePath(c.promo.priceHref, locale)} />}
 
   {/* Експеримент (05.11): стрічка напрямів замість анімації карток. Старий блок — нижче в коментарі для порівняння. */}
   <HomeServices

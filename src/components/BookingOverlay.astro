@@ -153,9 +153,19 @@ const label = kind === 'callback' ? c.callback.ariaLabel : c.title;
         lock(false);
       }, 250);
     };
+    // Мітка заявки: за замовчуванням сторінка; тригер може задати свою (data-booking-service, напр. блок акції).
+    const form = dialog.querySelector<HTMLFormElement>('[data-booking-form]');
+    const serviceInput = form?.querySelector<HTMLInputElement>('input[name="service"]');
+    const defaultService = form?.dataset.service ?? '';
     document.addEventListener('click', (e) => {
-      if (!(e.target as Element).closest(`[data-open-${kind}]`)) return;
+      const trigger = (e.target as Element).closest<HTMLElement>(`[data-open-${kind}]`);
+      if (!trigger) return;
       e.preventDefault();
+      const service = trigger.dataset.bookingService || defaultService;
+      if (form && serviceInput) {
+        form.dataset.service = service;
+        serviceInput.value = service;
+      }
       open();
     });
     dialog.querySelector('[data-booking-close]')!.addEventListener('click', close);

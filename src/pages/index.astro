@@ -31,7 +31,7 @@ const team = (await getTeam(locale)).filter((p) => p.data.homePhoto).slice(0, 6)
 
 <PageLayout title={c.seo.title} description={c.seo.description} topBarDivider={false}>
   <Preloader slot="preloader" />
-  <HomeHero title={c.hero.title} words={c.hero.words} h1={c.hero.h1} text={c.hero.text} cta={c.hero.cta} />
+  <HomeHero title={c.hero.title} words={c.hero.words} h1={c.hero.h1} text={c.hero.text} cta={c.hero.cta} promo={c.promo} />
   {c.promo && <HomePromo {...c.promo} priceHref={localizePath(c.promo.priceHref, locale)} />}
 
   {/* Експеримент (05.11): стрічка напрямів замість анімації карток. Старий блок — нижче в коментарі для порівняння. */}

@@ -7,6 +7,18 @@ import prostheticsHero from '../assets/services/orthopedics.png';
 import hygieneHero from '../assets/services/hygiene.png';
 import hygieneExam from '../assets/services/hygiene-exam.png';
 import diagnosticsImage from '../assets/services/endodontics.png';
+import braces1Before from '../assets/services/cases/braces-1-before.webp';
+import braces1After from '../assets/services/cases/braces-1-after.webp';
+import braces1Stage1 from '../assets/services/cases/braces-1-stage-1.webp';
+import braces1Stage2 from '../assets/services/cases/braces-1-stage-2.webp';
+import braces2Before from '../assets/services/cases/braces-2-before.webp';
+import braces2After from '../assets/services/cases/braces-2-after.webp';
+import braces2Stage1 from '../assets/services/cases/braces-2-stage-1.webp';
+import braces2Stage2 from '../assets/services/cases/braces-2-stage-2.webp';
+import braces3Before from '../assets/services/cases/braces-3-before.webp';
+import braces3After from '../assets/services/cases/braces-3-after.webp';
+import braces3Stage1 from '../assets/services/cases/braces-3-stage-1.webp';
+import braces3Stage2 from '../assets/services/cases/braces-3-stage-2.webp';
 import implantStraumannBefore from '../assets/services/cases/implant-straumann-before.webp';
 import implantStraumannAfter from '../assets/services/cases/implant-straumann-after.webp';
 import implantBarBefore from '../assets/services/cases/implant-bar-before.webp';
@@ -283,6 +295,20 @@ export const braces: ServiceLanding = {
   ],
   doctors: [],
   doctorIntro: '',
+  photoPairs: [
+    [braces1Before, braces1After, 'Порушення правильного співвідношення зубних рядів і нерівність ліній змикання. Лікування брекет-системою: положення зубів у боковій ділянці вирівняне, прикус стабілізований', [
+      { src: braces1Stage1, caption: 'Триває поступове переміщення зміщених зубів і корекція прикусу в боковому сегменті' },
+      { src: braces1Stage2, caption: 'Вигляд збоку, верхня та нижня щелепа: до лікування, на брекетах, після' },
+    ]],
+    [braces2Before, braces2After, 'Помітні проміжки між передніми зубами та нерівномірне положення окремих зубів у зоні усмішки. Лікування брекет-системою: змикання зубів упорядковане, контакти між зубами щільні, форма зубних дуг відновлена', [
+      { src: braces2Stage1, caption: 'Дуга поступово стягує проміжки між зубами, вирівнює зубні дуги та нормалізує їхнє положення' },
+      { src: braces2Stage2, caption: 'Вигляд збоку, верхня та нижня щелепа: до лікування, на брекетах, після' },
+    ]],
+    [braces3Before, braces3After, 'Помітне зміщення та виступання окремих зубів, невідповідність прикусу. Лікування брекет-системою: положення зубів вирівняне, прикус скоригований', [
+      { src: braces3Stage1, caption: 'Триває контрольоване переміщення зубів та нормалізація прикусу' },
+      { src: braces3Stage2, caption: 'Вигляд збоку, верхня та нижня щелепа: до лікування, на брекетах, після' },
+    ]],
+  ],
   faq: [
     { question: 'З чого почати?', answer: 'З консультації. На огляді лікар оцінить стан зубів і прикус та пояснить наступні кроки.' },
     { question: 'Скільки триває лікування?', answer: 'Орієнтовний термін залежить від вашої ситуації. Його обговорюють після діагностики.' },

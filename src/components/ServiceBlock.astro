@@ -34,7 +34,7 @@ const { title, lead, paragraphs, image, imageAlt, imagePosition, first = false, 
     </div>
     {links?.length && (
       <div class="links">
-        {links.map((link) => <BtnSecondary {...link} />)}
+        {links.map((link) => <BtnSecondary {...link} size="s" />)}
       </div>
     )}
   </div>
@@ -79,7 +79,7 @@ const { title, lead, paragraphs, image, imageAlt, imagePosition, first = false, 
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
   }
   .body {
     display: flex;

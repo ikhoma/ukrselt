@@ -1,4 +1,5 @@
 ---
+import BtnSecondary from '../components/BtnSecondary.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Lights from '../components/Lights.astro';
@@ -52,9 +53,9 @@ const norm = (s: string) =>
             </div>
           ))}
           {seeAlso[cat.id] && (
-            <a class="see-also" href={seeAlso[cat.id]!.href}>
-              {seeAlso[cat.id]!.label} <span aria-hidden="true">→</span>
-            </a>
+            <div class="see-also">
+              <BtnSecondary href={seeAlso[cat.id]!.href} label={seeAlso[cat.id]!.label} size="s" />
+            </div>
           )}
         </section>
       ))
@@ -310,17 +311,10 @@ const norm = (s: string) =>
     font-weight: var(--text-heading-4-weight);
     color: var(--color-light-grey);
   }
+  /* Посилання з категорії на іншу сторінку — звичайна BtnSecondary s, як скрізь (04.12). */
   .see-also {
-    display: inline-flex;
-    gap: 8px;
+    display: flex;
     margin: 24px 32px 0;
-    font-size: var(--text-body-size);
-    line-height: var(--text-body-line-height);
-    color: var(--color-lighter-blue);
-    text-decoration: none;
-  }
-  .see-also:hover {
-    text-decoration: underline;
   }
   .row-cat {
     display: none;

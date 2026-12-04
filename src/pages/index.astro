@@ -19,6 +19,7 @@ import Booking from '../components/Booking.astro';
 import { getLocale, localizePath, useTranslations } from '../i18n';
 import { getPage } from '../content/pages';
 import { homeImage } from '../content/images';
+import { landingLinks } from '../data/service-links';
 import { getTeam, getServices, entrySlug } from '../content/collections';
 
 const locale = getLocale(Astro.url);
@@ -38,7 +39,13 @@ const team = (await getTeam(locale)).filter((p) => p.data.homePhoto).slice(0, 6)
     cta={c.services.cta}
     href={localizePath('/services', locale)}
     bigTitle={t('nav.services')}
-    items={services.map((s) => ({ title: s.data.title, image: s.data.image, alt: s.data.imageAlt, href: localizePath('/services', locale) + '#' + entrySlug(s.id) }))}
+    items={services.map((s) => ({
+      title: s.data.title,
+      image: s.data.image,
+      alt: s.data.imageAlt,
+      href: localizePath('/services', locale) + '#' + entrySlug(s.id),
+      links: landingLinks[entrySlug(s.id)]?.map(({ slug, label }) => ({ href: localizePath(`/services/${slug}`, locale), label })),
+    }))}
   />
   {/*
   <HomeShowcase

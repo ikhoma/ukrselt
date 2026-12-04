@@ -83,14 +83,7 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-parallax]')) {
   });
 }
 
-/* ── Місія на «Про нас»: sticky 900 у секції 1700, текст opacity 0 → 1, scale 0.9 → 1 лінійно за 800 px ── */
-for (const el of document.querySelectorAll<HTMLElement>('[data-scrub-reveal]')) {
-  gsap.fromTo(
-    el,
-    { opacity: 0, scale: 0.9 },
-    { opacity: 1, scale: 1, ease: 'none', scrollTrigger: { trigger: el.closest('section') ?? el, start: 'top top', end: '+=800', scrub: true } },
-  );
-}
+/* Місія на «Про нас» з 04.12 без scrub: рядки з'являються через [data-appear] (див. about-us.astro). */
 
 /* ── Послуги на головній: горизонтальна стрічка (експеримент, референс archi-malinstudio.com) ── */
 // Секція стає вищою за екран на довжину ходу стрічки; поки вміст закріплений (sticky 100vh), стрічка їде вліво.

@@ -61,7 +61,8 @@ const pop = spring({ duration: 0.5, bounce: 0.4 });
     position: fixed;
     z-index: 5;
     right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
+    /* --fc-raise: сторінка може підняти кнопку (прайс: над полем пошуку на телефоні). */
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--fc-raise, 0px));
     width: 64px;
     height: 64px;
     padding: 0;

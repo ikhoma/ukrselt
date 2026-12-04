@@ -316,6 +316,13 @@ const norm = (s: string) =>
     display: flex;
     margin: 24px 32px 0;
   }
+  /* Довгий підпис не має розпирати сторінку на телефоні: дозволяємо перенос. */
+  .see-also :global(.btn-secondary) {
+    height: auto;
+    min-height: 48px;
+    white-space: normal;
+    text-align: left;
+  }
   .row-cat {
     display: none;
   }
@@ -437,6 +444,13 @@ const norm = (s: string) =>
     :global(html.js) .tools {
       bottom: 16px;
       padding: 16px 16px 0;
+    }
+    .see-also {
+      margin: 24px 0 0;
+    }
+    /* Кнопка дзвінка — над полем пошуку (56) з відступом 16, щоб не перекривала його (рішення Івана 04.12). */
+    :global(html.js body) {
+      --fc-raise: 72px;
     }
     .search {
       flex: 1 1 auto;

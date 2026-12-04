@@ -17,8 +17,10 @@ interface Props {
   moreAriaLabel?: string;
   /** sizes для srcset (залежить від групи). */
   sizes: string;
+  /** Розмір кнопки «Детальніше» (BtnSecondary): l — 64 (за замовчуванням), s — 48. */
+  moreSize?: 'l' | 's';
 }
-const { name, role, photo, photoAlt, href, moreLabel, moreAriaLabel, sizes } = Astro.props;
+const { name, role, photo, photoAlt, href, moreLabel, moreAriaLabel, sizes, moreSize = 'l' } = Astro.props;
 ---
 
 <article class="card-team">
@@ -40,7 +42,7 @@ const { name, role, photo, photoAlt, href, moreLabel, moreAriaLabel, sizes } = A
       <h3 class="text-heading-3">{name}</h3>
       <p class="role">{role}</p>
     </div>
-    {href && moreLabel && <BtnSecondary href={href} label={moreLabel} ariaLabel={moreAriaLabel} />}
+    {href && moreLabel && <BtnSecondary href={href} label={moreLabel} ariaLabel={moreAriaLabel} size={moreSize} />}
   </div>
 </article>
 

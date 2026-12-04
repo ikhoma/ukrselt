@@ -1,0 +1,151 @@
+---
+/**
+ * Плаваюча кнопка «Замовити дзвінок» (рішення Івана 04.12): на всіх сторінках (була лише на головній).
+ * Видно, коли проскролили від верху і на екрані немає жодної форми запису чи кнопки дзвінка в Hero.
+ * Поява — пружина з легким «перельотом» + кільце-хвиля і «дзвінок» іконки; зникнення — швидке стиснення.
+ * Відкриває оверлей «Замовити дзвінок» (BookingOverlay kind="callback", підключений у PageLayout).
+ */
+import ButtonCta from './ButtonCta.astro';
+import { getLocale, localizePath } from '../i18n';
+import { spring } from '../scripts/springs';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const locale = getLocale(Astro.url);
+const pop = spring({ duration: 0.5, bounce: 0.4 });
+---
+
+<ButtonCta
+  class="floating-callback"
+  href={localizePath('/', locale) + '#book'}
+  action="callback"
+  aria-label={label}
+  data-floating-callback
+  style={`--pop-ease: ${pop.easing}; --pop-dur: ${pop.duration}ms`}
+>
+  <svg class="fc-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 2.1l-1.2 1.2a14 14 0 0 0 5.5 5.5l1.2-1.2a2 2 0 0 1 2.1-.6l2.8.5a2 2 0 0 1 1.1 1.9Z" />
+  </svg>
+</ButtonCta>
+
+<script>
+  const btn = document.querySelector<HTMLElement>('[data-floating-callback]');
+  if (btn) {
+    // Що «закриває» кнопку: кнопка дзвінка в Hero головної і форми запису на сторінці (не в оверлеях).
+    const targets = [
+      ...document.querySelectorAll<HTMLElement>('[data-hero-callback]'),
+      ...[...document.querySelectorAll<HTMLElement>('[data-booking-form]')].filter((f) => !f.closest('dialog')),
+    ];
+    const onScreen = new Set<Element>();
+    const update = () => {
+      const scrolled = window.scrollY > window.innerHeight * 0.6;
+      btn.toggleAttribute('data-visible', scrolled && onScreen.size === 0);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
+        update();
+      },
+      { rootMargin: '80px 0px 80px 0px' },
+    );
+    targets.forEach((t) => io.observe(t));
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  :global(a.floating-callback) {
+    position: fixed;
+    z-index: 5;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border-radius: 50%;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(16px) scale(0.5);
+    pointer-events: none;
+    /* Зникнення: швидко й без пружини. */
+    transition:
+      transform 180ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 180ms cubic-bezier(0.4, 0, 1, 1),
+      visibility 0s linear 180ms,
+      background-color var(--dur-hover) var(--ease-hover);
+  }
+  /* Поява: пружина (springs.ts, duration 0.5 / bounce 0.4) — трохи «перелітає» і осідає. */
+  :global(a.floating-callback[data-visible]) {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      transform var(--pop-dur) var(--pop-ease),
+      opacity 200ms ease-out,
+      visibility 0s,
+      background-color var(--dur-hover) var(--ease-hover);
+  }
+  /* Кільце-хвиля від кнопки один раз при появі. */
+  :global(a.floating-callback)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--color-ukrselt-blue);
+    opacity: 0;
+    pointer-events: none;
+  }
+  :global(a.floating-callback[data-visible])::after {
+    animation: fc-ripple 900ms ease-out 150ms 1 both;
+  }
+  /* «Дзвінок»: іконка трохи похитується після появи. */
+  :global(a.floating-callback[data-visible] .fc-icon) {
+    animation: fc-ring 700ms ease-in-out 350ms 1 both;
+  }
+  @keyframes fc-ripple {
+    0% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
+  @keyframes fc-ring {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    15% {
+      transform: rotate(-14deg);
+    }
+    30% {
+      transform: rotate(12deg);
+    }
+    45% {
+      transform: rotate(-10deg);
+    }
+    60% {
+      transform: rotate(6deg);
+    }
+    75% {
+      transform: rotate(-3deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(a.floating-callback),
+    :global(a.floating-callback[data-visible]) {
+      transform: none;
+      transition: opacity 150ms linear, visibility 0s linear;
+    }
+    :global(a.floating-callback[data-visible])::after,
+    :global(a.floating-callback[data-visible] .fc-icon) {
+      animation: none;
+    }
+  }
+</style>

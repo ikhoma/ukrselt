@@ -3,7 +3,6 @@ import PageLayout from '../layouts/PageLayout.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Lights from '../components/Lights.astro';
 import Booking from '../components/Booking.astro';
-import BookingOverlay from '../components/BookingOverlay.astro';
 import { getLocale } from '../i18n';
 import uk from '../content/price/uk.json';
 
@@ -76,7 +75,6 @@ const norm = (s: string) =>
     </div>
   </div>
   <Booking service="price" />
-  <BookingOverlay kind="callback" />
 </PageLayout>
 
 <script>

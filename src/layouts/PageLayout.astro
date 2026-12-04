@@ -9,6 +9,9 @@ import MainNavigation from '../components/MainNavigation.astro';
 import Footer from '../components/Footer.astro';
 import BookingOverlay from '../components/BookingOverlay.astro';
 import HeroPrefetch from '../components/HeroPrefetch.astro';
+import FloatingCallback from '../components/FloatingCallback.astro';
+import { getLocale } from '../i18n';
+import { getPage } from '../content/pages';
 
 interface Props {
   title: string;
@@ -22,6 +25,7 @@ interface Props {
   schemaExtra?: Record<string, unknown>[];
 }
 const props = Astro.props;
+const callbackLabel = getPage(getLocale(Astro.url), 'home').hero.cta; // «Замовити дзвінок»
 ---
 
 <BaseLayout {...props}>
@@ -37,6 +41,8 @@ const props = Astro.props;
   </div>
   <Footer />
   <BookingOverlay demo={Astro.props.bookingDemo} />
+  <BookingOverlay kind="callback" demo={Astro.props.bookingDemo} />
+  <FloatingCallback label={callbackLabel} />
   <HeroPrefetch />
 </BaseLayout>
 

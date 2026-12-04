@@ -8,7 +8,8 @@
 import { keepShortWords } from '../i18n/typography';
 import { Image } from 'astro:assets';
 import hero from '../assets/home/hero.png';
-import overlay from '../assets/home/hero-overlay.png';
+import heroPhone from '../assets/home/hero-phone.png';
+import { getImage } from 'astro:assets';
 import { localizePath, getLocale } from '../i18n';
 
 interface Props {
@@ -22,14 +23,22 @@ interface Props {
 }
 const { title, words, h1, text, cta, imageAlt = '' } = Astro.props;
 const locale = getLocale(Astro.url);
+// Телефон (< 480): вертикальний фрагмент того самого фото (src x 500–1300, уся висота), щоб не тягнути 2048 px,
+// з яких на екрані видно чверть (LCP, рішення Івана 04.12). Кадр підібрано під колишню розкладку (left −303).
+const phoneSrcset = (await Promise.all([600, 800].map((w) => getImage({ src: heroPhone, width: w, format: 'webp' }))))
+  .map((img, i) => `${img.src} ${[600, 800][i]}w`)
+  .join(', ');
 import ButtonCta from './ButtonCta.astro';
 ---
 
 <section class="hero">
   <div class="hero-image" data-parallax="0.1">
-    <Image src={hero} alt={imageAlt} widths={[780, 1440, 2048]} sizes="(max-width: 1199.98px) 300vw, 100vw" format="webp" loading="eager" fetchpriority="high" data-critical />
+    <picture>
+      <source media="(max-width: 479.98px)" srcset={phoneSrcset} sizes="100vw" type="image/webp" />
+      <Image src={hero} alt={imageAlt} widths={[780, 1440, 2048]} sizes="(max-width: 1199.98px) 300vw, 100vw" format="webp" loading="eager" fetchpriority="high" data-critical />
+    </picture>
   </div>
-  <Image class="overlay" src={overlay} alt="" widths={[1440]} sizes="100vw" format="webp" loading="eager" data-critical />
+  <div class="overlay" aria-hidden="true"></div>
   <div class="title">
     <h1 class="sr-only">{h1}</h1>
     <div class="heading" aria-hidden="true">
@@ -64,16 +73,32 @@ import ButtonCta from './ButtonCta.astro';
     right: 0;
     height: max(960px, calc(100% + 70px));
   }
-  .hero-image :global(img),
-  .overlay {
+  .hero-image picture {
+    display: contents;
+  }
+  .hero-image :global(img) {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
+  /* Віньєтка замість картинки hero-overlay.png (124 КБ, 04.12): той самий колір #29292B, прозорість
+     виміряна з PNG — 8% у центрі (трохи вище середини) → 82% по краях. */
   .overlay {
     position: absolute;
     inset: 0;
+    background: radial-gradient(
+      ellipse 65% 55% at 50% 44%,
+      rgba(41, 41, 43, 0.08) 0%,
+      rgba(41, 41, 43, 0.08) 10%,
+      rgba(41, 41, 43, 0.24) 25%,
+      rgba(41, 41, 43, 0.36) 40%,
+      rgba(41, 41, 43, 0.45) 55%,
+      rgba(41, 41, 43, 0.56) 70%,
+      rgba(41, 41, 43, 0.7) 85%,
+      rgba(41, 41, 43, 0.76) 100%,
+      rgba(41, 41, 43, 0.82) 105%
+    );
   }
   .sr-only {
     position: absolute;
@@ -174,6 +199,16 @@ import ButtonCta from './ButtonCta.astro';
     .title {
       left: 15px;
       width: 321px;
+    }
+  }
+  /* Вузькі телефони: вертикальний фрагмент фото (hero-phone) на всю ширину замість широкого фото зі зсувом. */
+  @media (max-width: 479.98px) {
+    .hero-image {
+      left: 0;
+      right: 0;
+    }
+    .hero-image :global(img) {
+      object-position: 42% 50%;
     }
   }
 </style>

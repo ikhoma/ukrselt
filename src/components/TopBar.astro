@@ -1,7 +1,7 @@
 ---
 /**
  * Верхня смуга з контактами (у Framer: «Desktop/Tablet/Phone Animation» → Info Stack).
- * Desktop: 3 телефони + адреса; Tablet: 2 телефони + адреса; Phone: 1 телефон.
+ * Desktop: 3 телефони + адреса; Tablet: 2 телефони + адреса; Phone: 1 телефон + адреса (повна → без «Київ» → «Вел.» → схована, залежно від ширини).
  * Вибір мови вимкнено 04.12 (рішення Івана: поки є лише українська, перемикач нічого не робить).
  * Щоб повернути — розкоментувати <LocaleSelector /> нижче.
  */
@@ -26,7 +26,9 @@ const { divider = true } = Astro.props;
     }
     <a class="item address" href={address.href}>
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path stroke="currentColor" d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke-width="2"></path><path stroke="currentColor" d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke-width="2" stroke-linejoin="round"></path></svg>
-      <span>{address.label}</span>
+      <span class="addr addr--full">{address.label}</span>
+      <span class="addr addr--medium">{address.labelMedium}</span>
+      <span class="addr addr--short">{address.labelShort}</span>
     </a>
     {/* <LocaleSelector /> */}
   </div>
@@ -91,7 +93,40 @@ const { divider = true } = Astro.props;
     .top-bar {
       padding: 0 15px;
     }
-    .phone-2,
+    .phone-2 {
+      display: none;
+    }
+    /* Номер зліва, адреса справа. */
+    .info-stack {
+      width: 100%;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  }
+  /* Адреса на телефоні: повна, поки вміщається (номер 124 + 16 + адреса 234 + поля 30 ≈ 404 px, із запасом 408). */
+  .addr--medium,
+  .addr--short {
+    display: none;
+  }
+  @media (max-width: 407.98px) {
+    .addr--full {
+      display: none;
+    }
+    .addr--medium {
+      display: inline;
+    }
+  }
+  /* Без «Київ,» потрібно ≈ 368 px. */
+  @media (max-width: 371.98px) {
+    .addr--medium {
+      display: none;
+    }
+    .addr--short {
+      display: inline;
+    }
+  }
+  /* «Вел. Васильківська 134» потрібно ≈ 347 px; вужче — адресу ховаємо, лишається номер. */
+  @media (max-width: 349.98px) {
     .address {
       display: none;
     }

@@ -7,7 +7,13 @@ export const phones = [
   { label: '+38 (044) 337-7388', href: 'tel:+380443377388' },
 ] as const;
 
-export const address = { label: 'Київ, Велика Васильківська 134', href: '/contacts' } as const;
+export const address = {
+  label: 'Київ, Велика Васильківська 134',
+  /** Для вузьких телефонів у TopBar: скорочуємо, лише якщо повна адреса не вміщається (рішення Івана 04.12). */
+  labelMedium: 'Велика Васильківська 134',
+  labelShort: 'Вел. Васильківська 134',
+  href: '/contacts',
+} as const;
 
 export const messengers = [
   { label: 'Telegram', href: 'https://t.me/+380630763022' },

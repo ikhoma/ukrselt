@@ -160,6 +160,8 @@ const { text, cta, href, bigTitle, items } = Astro.props;
     list-style: none;
   }
   .caption {
+    /* Завжди висота двох рядків: кнопки на лендинги стоять на одному рівні в усіх картках. */
+    min-height: 2.6em;
     font-size: 20px;
     font-weight: 400;
     line-height: 1.3;

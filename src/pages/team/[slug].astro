@@ -11,6 +11,8 @@ import { defaultLocale } from '../../i18n/config';
 import { getTeam, entrySlug, type TeamEntry } from '../../content/collections';
 import { breadcrumbSchema } from '../../scripts/breadcrumbs';
 import { ogImage } from '../../scripts/og';
+// Готові OG-картинки лікарів (tools/og-team.mjs): портрет цілим, боки розмиті.
+const ogTeam = Object.fromEntries(Object.entries(import.meta.glob<{ default: ImageMetadata }>('/src/assets/og/team-*.jpg', { eager: true })).map(([k, m]) => [k, m.default]));
 
 export async function getStaticPaths() {
   const team = await getTeam(defaultLocale);
@@ -41,7 +43,7 @@ const schemaExtra = [
 ];
 ---
 
-<PageLayout title={p.seo.title} description={p.seo.description} schemaExtra={schemaExtra} ogImage={await ogImage(entry.data.photo, 'top')}>
+<PageLayout title={p.seo.title} description={p.seo.description} schemaExtra={schemaExtra} ogImage={await ogImage(ogTeam[`/src/assets/og/team-${slug}.jpg`] ?? entry.data.photo, 'top')}>
   <section class="intro">
     <div class="container">
       <div class="info">

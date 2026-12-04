@@ -20,11 +20,12 @@ const withLocalLinks = (items: Item[]) => items.map((it) => (it.link ? { ...it, 
 <PageLayout title={c.seo.title} description={c.seo.description}>
   <PageHero title={c.hero.title} text={c.hero.text} image={pageImage(c.hero.image)} imageAlt={c.hero.imageAlt} />
 
-  {/* Порядок (рішення Івана 04.12): переваги → місія → відгуки → запис. Місія без липкого блоку: рядки з'являються по черзі. */}
+  {/* Порядок (рішення Івана 04.12): переваги → відгуки → запис; місія — у тексті Hero. */}
   <section class="benefits">
     {c.sections.map((s: any) => <MediaSplit variant="benefit" image={pageImage(s.image)} imageAlt={s.imageAlt} imagePosition={s.imagePosition} items={withLocalLinks(s.items)} />)}
   </section>
 
+  {/* Місію прибрано окремим блоком 04.12 — тепер це останнє речення в тексті Hero (about-us.json → hero.text).
   <section class="mission">
     <Lights size={800} top={0} offset={400} />
     <h2 class="mission-text">
@@ -37,6 +38,7 @@ const withLocalLinks = (items: Item[]) => items.map((it) => (it.link ? { ...it, 
       <span class="line" data-appear="slow">{c.mission.line3}</span>
     </h2>
   </section>
+  */}
 
   <Testimonials {...home.testimonials} />
 

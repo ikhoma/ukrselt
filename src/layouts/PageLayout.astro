@@ -18,6 +18,8 @@ interface Props {
   topBarDivider?: boolean;
   /** Оверлей «Записатися» у демо-режимі (прототипи сторінок). */
   bookingDemo?: boolean;
+  /** Додаткова розмітка Schema.org (див. BaseLayout). */
+  schemaExtra?: Record<string, unknown>[];
 }
 const props = Astro.props;
 ---

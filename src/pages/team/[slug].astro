@@ -9,6 +9,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import Booking from '../../components/Booking.astro';
 import { defaultLocale } from '../../i18n/config';
 import { getTeam, entrySlug, type TeamEntry } from '../../content/collections';
+import { breadcrumbSchema } from '../../scripts/breadcrumbs';
 
 export async function getStaticPaths() {
   const team = await getTeam(defaultLocale);
@@ -19,9 +20,27 @@ const { entry } = Astro.props as { entry: TeamEntry };
 const slug = entrySlug(entry.id);
 const p = entry.data.page!;
 const [first, ...rest] = p.sections;
+
+// Schema.org (рішення Івана 04.12): лікар як Person, що працює в клініці (#clinic з BaseLayout), + хлібні крихти.
+const pageUrl = `https://ukrselt.com/team/${slug}`;
+const schemaExtra = [
+  {
+    '@type': 'Person',
+    name: entry.data.name,
+    jobTitle: entry.data.role,
+    image: new URL(entry.data.photo.src, 'https://ukrselt.com').href,
+    url: pageUrl,
+    worksFor: { '@id': 'https://ukrselt.com/#clinic' },
+  },
+  breadcrumbSchema([
+    { name: 'Головна', path: '/' },
+    { name: 'Команда', path: '/team' },
+    { name: entry.data.name, path: `/team/${slug}` },
+  ]),
+];
 ---
 
-<PageLayout title={p.seo.title} description={p.seo.description}>
+<PageLayout title={p.seo.title} description={p.seo.description} schemaExtra={schemaExtra}>
   <section class="intro">
     <div class="container">
       <div class="info">

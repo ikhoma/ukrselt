@@ -36,6 +36,7 @@ const team = (await getTeam(locale)).filter((p) => p.data.homePhoto).slice(0, 6)
   {/* Експеримент (05.11): стрічка напрямів замість анімації карток. Старий блок — нижче в коментарі для порівняння. */}
   <HomeServices
     bigTitle={t('nav.services')}
+    text={c.services.text}
     items={services.map((s) => ({
       title: s.data.title,
       image: s.data.image,

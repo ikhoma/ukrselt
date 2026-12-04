@@ -17,15 +17,18 @@ import BtnSecondary from './BtnSecondary.astro';
 
 interface Props {
   bigTitle: string;
+  /** Короткий опис під заголовком (повернуто 04.12 під заголовок замість низу блоку). */
+  text?: string;
   /** links — кнопки на лендинги напряму (data/service-links.ts), окремо від посилання картки. */
   items: { title: string; image: ImageMetadata; alt: string; href: string; links?: { href: string; label: string }[] }[];
 }
-const { bigTitle, items } = Astro.props;
+const { bigTitle, text, items } = Astro.props;
 ---
 
 <section class="home-services" data-hscroll>
   <div class="sticky">
     <h2 class="text-heading-2 big">{bigTitle}</h2>
+    {text && <p class="lead">{text}</p>}
     <div class="viewport">
       <ul class="strip" data-hscroll-strip>
         {
@@ -71,7 +74,7 @@ const { bigTitle, items } = Astro.props;
     /* Щоб блок влазив у висоту екрана: картка не більша за висоту вікна мінус решту вмісту
        (заголовок, відступи, підпис у 2–3 рядки, опис, кнопка, мінімальні поля зверху/знизу). */
     --card-max: calc(100svh - var(--rest));
-    --rest: 392px; /* без опису й кнопки «Детальніше» (прибрано 04.12), з рядком кнопок на лендинги (до 2 рядків) */
+    --rest: 453px; /* заголовок + опис під ним (2 рядки) + підпис 2 рядки + кнопки на лендинги (до 2 рядків) + мінімальні поля */
     container-type: inline-size;
     display: flex;
     flex-direction: column;
@@ -96,6 +99,17 @@ const { bigTitle, items } = Astro.props;
     padding: 0 var(--pad);
     line-height: 1;
     white-space: nowrap;
+  }
+
+  /* Опис під заголовком: 4 колонки на десктопі й планшеті, на телефоні на всю ширину. */
+  .lead {
+    box-sizing: content-box;
+    max-width: calc(4 * var(--col) + 3 * var(--gutter));
+    margin: calc(16px - var(--v-gap)) 0 var(--v-gap);
+    padding: 0 var(--pad);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line-height);
+    color: var(--text-body-color);
   }
 
   .viewport {
@@ -185,7 +199,7 @@ const { bigTitle, items } = Astro.props;
       --v-gap: 32px;
     }
     .sticky {
-      --rest: 325px;
+      --rest: 408px; /* опис на телефоні — 3 рядки */
     }
     .item {
       gap: 16px;

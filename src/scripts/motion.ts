@@ -1,6 +1,6 @@
 /**
  * Анімації сайту (SPEC §4, ADR-0005). Підключається з BaseLayout на всіх сторінках.
- *  - Lenis (duration 3, решта за замовчуванням) + GSAP ScrollTrigger на одному RAF (§4.0)
+ *  - Lenis (duration 3, решта за замовчуванням) + GSAP ScrollTrigger на одному RAF (§4.0); на телефонах і сенсорних — без Lenis (04.12)
  *  - поява при скролі [data-appear]: поріг 0.5, opacity 0 → 1, tween 0.2 с, ease (0.5, 0, 0.88, 0.77) (§4.4)
  *  - паралакс [data-parallax="0.1"]: фото hero рухається зі швидкістю 0.1 від скролу (заміряно: +20px на 200px)
  *  - Team на головній: AnimationTimeline 1:1 (покадровий замір, docs/reference/stage-4/anim-Team-*.json)
@@ -19,7 +19,10 @@ ScrollTrigger.clearScrollMemory('manual');
 if (!location.hash && !(window as unknown as { __userMoved?: boolean }).__userMoved) window.scrollTo(0, 0);
 
 /* ── Плавний скрол ─────────────────────────────────────────── */
-const smooth = !document.documentElement.hasAttribute('data-no-smooth-scroll');
+// Телефони й сенсорні пристрої — рідний скрол без Lenis (рішення Івана 04.12: на телефоні анімацій на скролі
+// вже немає, а плавний скрол лише сповільнював прокрутку й переходи по якорях).
+const touchOrPhone = window.matchMedia('(max-width: 809.98px), (pointer: coarse)').matches;
+const smooth = !document.documentElement.hasAttribute('data-no-smooth-scroll') && !touchOrPhone;
 let lenis: Lenis | null = null;
 if (smooth) {
   lenis = new Lenis({ duration: 3, anchors: true });

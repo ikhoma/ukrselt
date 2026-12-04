@@ -95,20 +95,32 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-scrub-reveal]')) 
 /* ── Послуги на головній: горизонтальна стрічка (експеримент, референс archi-malinstudio.com) ── */
 // Секція стає вищою за екран на довжину ходу стрічки; поки вміст закріплений (sticky 100vh), стрічка їде вліво.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-for (const section of document.querySelectorAll<HTMLElement>('[data-hscroll]')) {
-  if (reduceMotion) break;
-  const strip = section.querySelector<HTMLElement>('[data-hscroll-strip]')!;
-  const travel = () => Math.max(0, strip.scrollWidth - section.clientWidth);
-  const setTravel = () => section.style.setProperty('--travel', `${travel()}px`);
-  section.classList.add('is-pinned');
-  setTravel();
-  ScrollTrigger.addEventListener('refreshInit', setTravel);
-  gsap.to(strip, {
-    x: () => -travel(),
-    ease: 'none',
-    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
-  });
-}
+// Телефон (< 810): без закріплення — стрічка просто гортається пальцем (overflow-x), рішення Івана 04.12.
+const hscrollMm = gsap.matchMedia();
+hscrollMm.add('(min-width: 810px)', () => {
+  const cleanups: (() => void)[] = [];
+  for (const section of document.querySelectorAll<HTMLElement>('[data-hscroll]')) {
+    if (reduceMotion) break;
+    const strip = section.querySelector<HTMLElement>('[data-hscroll-strip]')!;
+    const travel = () => Math.max(0, strip.scrollWidth - section.clientWidth);
+    const setTravel = () => section.style.setProperty('--travel', `${travel()}px`);
+    section.classList.add('is-pinned');
+    setTravel();
+    ScrollTrigger.addEventListener('refreshInit', setTravel);
+    gsap.to(strip, {
+      x: () => -travel(),
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
+    });
+    cleanups.push(() => {
+      ScrollTrigger.removeEventListener('refreshInit', setTravel);
+      section.classList.remove('is-pinned');
+      section.style.removeProperty('--travel');
+    });
+  }
+  // gsap.matchMedia сам відкотить твіни при виході з діапазону; тут — наші класи й слухачі.
+  return () => cleanups.forEach((f) => f());
+});
 
 /* ── Team на головній ──────────────────────────────────────── */
 /** Кінцеві позиції карток: перші 4 — із Framer (doc1, doc2, doc5, doc6); 5-та і 6-та — на вільних місцях
@@ -144,7 +156,7 @@ if (team) {
     tl.fromTo(title, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 252 / 800 }, 1 - 252 / 800);
   };
   mm.add('(min-width: 810px)', () => build(teamEnd.desktop, teamBase.desktop));
-  mm.add('(max-width: 809.98px)', () => build(teamEnd.phone, teamBase.phone));
+  // Телефон: анімації немає, там HomeTeamPhone (горизонтальна стрічка), 04.12.
 }
 
 /* ── Прелоадер і ротатор (головна) ─────────────────────────── */

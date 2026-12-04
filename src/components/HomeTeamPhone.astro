@@ -1,0 +1,87 @@
+---
+/**
+ * «Команда» на головній для телефона (рішення Івана 04.12): замість анімації карток на скролі —
+ * звичайна горизонтальна стрічка карток лікарів, як блок «Хто лікуватиме» на лендингах (ServiceDoctorsGrid + CardTeam).
+ * Показується лише < 810 px; на планшеті й десктопі лишається HomeShowcase team з анімацією.
+ */
+import BtnSecondary from './BtnSecondary.astro';
+import CardTeam from './CardTeam.astro';
+import ServiceDoctorsGrid from './ServiceDoctorsGrid.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  accent: string;
+  text: string;
+  cta: string;
+  href: string;
+  moreLabel: string;
+  doctors: { name: string; role: string; photo: ImageMetadata; photoAlt: string; href: string }[];
+}
+const { title, accent, text, cta, href, moreLabel, doctors } = Astro.props;
+---
+
+<section class="home-team-phone">
+  <div class="head">
+    <h2 class="text-heading-2">{title}<br /><span class="accent">{accent}</span></h2>
+    <p class="desc">{text}</p>
+  </div>
+  <ServiceDoctorsGrid>
+    {
+      doctors.map((d) => (
+        <CardTeam
+          name={d.name}
+          role={d.role}
+          photo={d.photo}
+          photoAlt={d.photoAlt}
+          href={d.href}
+          moreLabel={moreLabel}
+          moreAriaLabel={`${moreLabel}: ${d.name}`}
+          sizes="calc(75vw - 28px)"
+        />
+      ))
+    }
+  </ServiceDoctorsGrid>
+  <div class="cta"><BtnSecondary href={href} label={cta} /></div>
+</section>
+
+<style>
+  .home-team-phone {
+    display: none;
+  }
+  @media (max-width: 809.98px) {
+    .home-team-phone {
+      position: relative;
+      display: block;
+      padding: 40px 16px;
+      background: var(--color-almost-black);
+      overflow: hidden;
+    }
+    .head {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .head h2 {
+      margin: 0;
+    }
+    .accent {
+      color: var(--color-ukrselt-blue);
+    }
+    .desc {
+      margin: 0;
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-line-height);
+      color: var(--text-body-color);
+    }
+    .cta {
+      display: flex;
+      justify-content: center;
+      margin-top: 32px;
+    }
+  }
+</style>

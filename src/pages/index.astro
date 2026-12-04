@@ -11,6 +11,7 @@ import ButtonCta from '../components/ButtonCta.astro';
 import BookingOverlay from '../components/BookingOverlay.astro';
 import HomeShowcase from '../components/HomeShowcase.astro';
 import HomeServices from '../components/HomeServices.astro';
+import HomeTeamPhone from '../components/HomeTeamPhone.astro';
 import MediaSplit from '../components/MediaSplit.astro';
 import Lights from '../components/Lights.astro';
 import Testimonials from '../components/Testimonials.astro';
@@ -65,6 +66,15 @@ const team = (await getTeam(locale)).filter((p) => p.data.homePhoto).slice(0, 6)
     cta={c.team.cta}
     href={localizePath('/team', locale)}
     cards={team.map((p) => ({ image: p.data.homePhoto!, alt: p.data.photoAlt, position: p.data.photoPosition }))}
+  />
+  <HomeTeamPhone
+    title={c.team.title}
+    accent={c.team.accent}
+    text={c.team.text}
+    cta={c.team.cta}
+    href={localizePath('/team', locale)}
+    moreLabel={getPage(locale, 'team').more}
+    doctors={team.map((p) => ({ name: p.data.name, role: p.data.role, photo: p.data.photo, photoAlt: p.data.photoAlt, href: localizePath(`/team/${entrySlug(p.id)}`, locale) }))}
   />
 
   <section class="benefits benefits--1">

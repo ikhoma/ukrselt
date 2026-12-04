@@ -200,6 +200,10 @@ const { variant, title, accent, text, cta, href, cards } = Astro.props;
     .showcase--services .card--4 { top: calc(50% - 175px); left: calc(50% + 242px); }
   }
   @media (max-width: 809.98px) {
+    /* Телефон: замість анімованої «Команди» — горизонтальна стрічка HomeTeamPhone (04.12). */
+    .showcase--team {
+      display: none;
+    }
     .title-cta :global(.team-lights) {
       top: 110px;
     }

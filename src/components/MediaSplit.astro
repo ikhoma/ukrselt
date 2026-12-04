@@ -14,7 +14,7 @@ interface Props {
   image: ImageMetadata;
   imageAlt: string;
   imagePosition?: 'left' | 'right';
-  items: { title: string; text: string }[];
+  items: { title: string; text: string; link?: { href: string; label: string } }[];
   variant?: 'layout' | 'benefit';
 }
 const { image, imageAlt, imagePosition = 'left', items, variant = 'layout' } = Astro.props;

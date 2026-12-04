@@ -2,9 +2,13 @@
 /**
  * fancy-list (Framer): пункт = іконка-галочка в «скляному» квадраті 56×56 + заголовок і опис; між пунктами лінія.
  */
+import BtnSecondary from './BtnSecondary.astro';
+
 interface Item {
   title: string;
   text: string;
+  /** Необов'язкова маленька кнопка під описом (BtnSecondary s), напр. «Як ми стерилізуємо» (04.12). */
+  link?: { href: string; label: string };
 }
 interface Props {
   items: Item[];
@@ -26,6 +30,7 @@ const { items, class: cls } = Astro.props;
           <div class="text">
             <h3 class="title">{item.title}</h3>
             <p class="desc">{item.text}</p>
+            {item.link && <div class="link"><BtnSecondary href={item.link.href} label={item.link.label} size="s" /></div>}
           </div>
         </div>
         {i < items.length - 1 && <hr class="line" />}
@@ -74,6 +79,9 @@ const { items, class: cls } = Astro.props;
   }
   .checkmark svg {
     display: block;
+  }
+  .link {
+    margin-top: 16px;
   }
   .text {
     display: flex;

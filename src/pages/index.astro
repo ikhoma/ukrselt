@@ -79,12 +79,15 @@ const team = (await getTeam(locale)).filter((p) => p.data.homePhoto).slice(0, 6)
 
   <section class="benefits benefits--1">
     <Lights size={900} offset={400} />
-    <MediaSplit variant="layout" image={homeImage(c.benefits1.image)} imageAlt={c.benefits1.imageAlt} imagePosition="right" items={c.benefits1.items} />
+    <MediaSplit variant="layout" image={homeImage(c.benefits1.image)} imageAlt={c.benefits1.imageAlt} imagePosition="right" items={c.benefits1.items.map((it: { title: string; text: string; link?: { href: string; label: string } }) => (it.link ? { ...it, link: { ...it.link, href: localizePath(it.link.href, locale) } } : it))} />
   </section>
+  {/* Другий блок переваг прибрано 04.12: 7 пунктів скорочено до 4 в першому блоці (home.json → benefits1).
+      Тексти benefits2 лишились у home.json; повернути — розкоментувати.
   <section class="benefits">
     <Lights size={900} offset={400} />
     <MediaSplit variant="layout" image={homeImage(c.benefits2.image)} imageAlt={c.benefits2.imageAlt} imagePosition="left" items={c.benefits2.items} />
   </section>
+  */}
 
   <Testimonials {...c.testimonials} />
 

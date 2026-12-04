@@ -13,50 +13,34 @@ const c = getPage(getLocale(Astro.url), 'sterilization');
 
 <PageLayout title={c.seo.title} description={c.seo.description}>
   <PageHero tabletOffset title={c.hero.title} text={c.hero.text} image={pageImage(c.hero.image)} imageAlt={c.hero.imageAlt} />
-  {
-    c.sections.map((s: any, i: number) => (
-      <section class:list={['layout', { 'layout--first': i === 0 }]}>
-        <Lights size={900} offset={400} />
-        <MediaSplit variant="layout" image={pageImage(s.image)} imageAlt={s.imageAlt} imagePosition={s.imagePosition} items={s.items} />
-      </section>
-    ))
-  }
+  {/* Відступи й розкладка — як блок переваг на «Про нас» (рішення Івана 04.12): одна секція, між блоками 80. */}
+  <section class="layout">
+    <Lights size={900} offset={400} />
+    {c.sections.map((s: any) => (
+      <MediaSplit variant="layout" image={pageImage(s.image)} imageAlt={s.imageAlt} imagePosition={s.imagePosition} items={s.items} />
+    ))}
+  </section>
   <Booking service="sterilization" />
 </PageLayout>
 
 <style>
+  /* Як .benefits на about-us.astro. */
   .layout {
     position: relative;
     display: flex;
-    justify-content: center;
-    padding: 80px;
+    flex-direction: column;
+    gap: 80px;
+    padding: 80px 80px 0;
     background: var(--color-almost-black);
-  }
-  .layout--first {
-    padding-top: 160px;
   }
   @media (max-width: 1439.98px) {
     .layout {
-      padding: 80px 32px;
-    }
-    .layout--first {
-      padding-top: 160px;
-    }
-  }
-  @media (max-width: 1199.98px) {
-    .layout {
-      padding: 40px 32px 80px;
-    }
-    .layout--first {
-      padding-top: 80px;
+      padding: 80px 32px 0;
     }
   }
   @media (max-width: 809.98px) {
     .layout {
-      padding: 40px 16px 40px;
-    }
-    .layout--first {
-      padding-top: 80px;
+      padding: 40px 16px 0;
     }
   }
 </style>

@@ -17,15 +17,17 @@ interface Props {
   h1: string;
   text: string;
   cta: string;
+  /** Alt фото в Hero (home.json → hero.imageAlt). */
+  imageAlt?: string;
 }
-const { title, words, h1, text, cta } = Astro.props;
+const { title, words, h1, text, cta, imageAlt = '' } = Astro.props;
 const locale = getLocale(Astro.url);
 import ButtonCta from './ButtonCta.astro';
 ---
 
 <section class="hero">
   <div class="hero-image" data-parallax="0.1">
-    <Image src={hero} alt="" widths={[780, 1440, 2048]} sizes="(max-width: 1199.98px) 300vw, 100vw" format="webp" loading="eager" fetchpriority="high" data-critical />
+    <Image src={hero} alt={imageAlt} widths={[780, 1440, 2048]} sizes="(max-width: 1199.98px) 300vw, 100vw" format="webp" loading="eager" fetchpriority="high" data-critical />
   </div>
   <Image class="overlay" src={overlay} alt="" widths={[1440]} sizes="100vw" format="webp" loading="eager" data-critical />
   <div class="title">

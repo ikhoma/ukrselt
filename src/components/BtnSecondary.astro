@@ -8,11 +8,13 @@ interface Props {
   label: string;
   /** Повна назва для читачів екрана, якщо label неінформативний («Детальніше»). */
   ariaLabel?: string;
+  /** Розмір як у ButtonCta: l — 64 (за замовчуванням), s — 48 (кнопки на лендинги в «Послугах» на головній). */
+  size?: 'l' | 's';
 }
-const { href, label, ariaLabel } = Astro.props;
+const { href, label, ariaLabel, size = 'l' } = Astro.props;
 ---
 
-<a class="btn-secondary" href={href} aria-label={ariaLabel}>{label}</a>
+<a class:list={['btn-secondary', size === 's' && 'btn-secondary--s']} href={href} aria-label={ariaLabel}>{label}</a>
 
 <style>
   .btn-secondary {
@@ -41,5 +43,12 @@ const { href, label, ariaLabel } = Astro.props;
   .btn-secondary:hover::after,
   .btn-secondary:focus-visible::after {
     border-color: rgb(253, 253, 254);
+  }
+  /* Розмір s — ті самі висота, відступи й шрифт, що в ButtonCta s. */
+  .btn-secondary--s {
+    height: 48px;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 16px;
   }
 </style>

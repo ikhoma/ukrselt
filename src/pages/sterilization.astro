@@ -1,4 +1,5 @@
 ---
+import { ogImage } from '../scripts/og';
 import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import MediaSplit from '../components/MediaSplit.astro';
@@ -11,7 +12,7 @@ import { pageImage } from '../content/images';
 const c = getPage(getLocale(Astro.url), 'sterilization');
 ---
 
-<PageLayout title={c.seo.title} description={c.seo.description}>
+<PageLayout title={c.seo.title} description={c.seo.description} ogImage={await ogImage(pageImage(c.hero.image))}>
   <PageHero tabletOffset title={c.hero.title} text={c.hero.text} image={pageImage(c.hero.image)} imageAlt={c.hero.imageAlt} />
   {/* Відступи й розкладка — як блок переваг на «Про нас» (рішення Івана 04.12): одна секція, між блоками 80. */}
   <section class="layout">

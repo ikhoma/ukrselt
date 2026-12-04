@@ -23,6 +23,8 @@ interface Props {
   bookingDemo?: boolean;
   /** Додаткова розмітка Schema.org (див. BaseLayout). */
   schemaExtra?: Record<string, unknown>[];
+  /** OG-картинка (шлях від кореня сайту), за замовчуванням /og.png. */
+  ogImage?: string;
 }
 const props = Astro.props;
 const callbackLabel = getPage(getLocale(Astro.url), 'home').hero.cta; // «Замовити дзвінок»

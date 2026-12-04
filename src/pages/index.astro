@@ -1,4 +1,6 @@
 ---
+import { ogImage } from '../scripts/og';
+import heroImage from '../assets/home/hero.png';
 /**
  * Головна (Framer «/»): Hero → Services → Benefits 1 → Benefits 2 → Testimonials → Team → Visit us → booking.
  * Експеримент (05.11, рішення Івана): Team одразу після Services — лікарі в перших ~40% сторінки.
@@ -28,7 +30,7 @@ const t = useTranslations(locale);
 const team = (await getTeam(locale)).filter((p) => p.data.homePhoto).slice(0, 6); // 6 позицій у анімації Team (motion.ts)
 ---
 
-<PageLayout title={c.seo.title} description={c.seo.description} topBarDivider={false}>
+<PageLayout title={c.seo.title} description={c.seo.description} ogImage={await ogImage(heroImage)} topBarDivider={false}>
   <Preloader slot="preloader" />
   <HomeHero title={c.hero.title} words={c.hero.words} h1={c.hero.h1} text={c.hero.text} cta={c.hero.cta} imageAlt={c.hero.imageAlt} />
 

@@ -40,15 +40,19 @@ const schema = {
   '@id': 'https://ukrselt.com/#clinic', // на нього посилаються сторінки лікарів (worksFor)
   name: 'Ukrselt',
   url: 'https://ukrselt.com/',
-  image: ogImageUrl,
+  image: new URL('/og.png', site).href,
   email: 'info@ukrselt.com',
   telephone: ['+380630763022', '+380949062388', '+380443377388'],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Велика Васильківська, 134',
     addressLocality: 'Київ',
+    postalCode: '03150', // з довідника whatclinic.com, підтвердити в клініці
     addressCountry: 'UA',
   },
+  // Координати й місце — з карти Google на сайті (VisitUs.astro, embed): центр карти та id місця (cid).
+  geo: { '@type': 'GeoCoordinates', latitude: 50.4149, longitude: 30.5215 },
+  hasMap: 'https://www.google.com/maps?cid=17247638246217747564',
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',

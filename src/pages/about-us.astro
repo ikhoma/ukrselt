@@ -1,4 +1,5 @@
 ---
+import { ogImage } from '../scripts/og';
 import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -17,7 +18,7 @@ type Item = { title: string; text: string; link?: { href: string; label: string 
 const withLocalLinks = (items: Item[]) => items.map((it) => (it.link ? { ...it, link: { ...it.link, href: localizePath(it.link.href, locale) } } : it));
 ---
 
-<PageLayout title={c.seo.title} description={c.seo.description}>
+<PageLayout title={c.seo.title} description={c.seo.description} ogImage={await ogImage(pageImage(c.hero.image))}>
   <PageHero title={c.hero.title} text={c.hero.text} image={pageImage(c.hero.image)} imageAlt={c.hero.imageAlt} />
 
   {/* Порядок (рішення Івана 04.12): переваги → відгуки → запис; місія — у тексті Hero. */}

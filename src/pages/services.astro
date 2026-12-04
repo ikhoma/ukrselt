@@ -1,4 +1,5 @@
 ---
+import { ogImage } from '../scripts/og';
 /**
  * /services (Framer): Hero → блоки напрямів з колекції services (фото чергується: праворуч / ліворуч) → booking.
  */
@@ -17,7 +18,7 @@ const c = getPage(locale, 'services');
 const services = await getServices(locale);
 ---
 
-<PageLayout title={c.seo.title} description={c.seo.description}>
+<PageLayout title={c.seo.title} description={c.seo.description} ogImage={await ogImage(pageImage(c.hero.image))}>
   <PageHero title={c.hero.title} text={c.hero.text} image={pageImage(c.hero.image)} imageAlt={c.hero.imageAlt} />
   {
     services.map((s, i) => (

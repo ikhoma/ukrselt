@@ -10,6 +10,7 @@ import Booking from '../../components/Booking.astro';
 import { defaultLocale } from '../../i18n/config';
 import { getTeam, entrySlug, type TeamEntry } from '../../content/collections';
 import { breadcrumbSchema } from '../../scripts/breadcrumbs';
+import { ogImage } from '../../scripts/og';
 
 export async function getStaticPaths() {
   const team = await getTeam(defaultLocale);
@@ -40,7 +41,7 @@ const schemaExtra = [
 ];
 ---
 
-<PageLayout title={p.seo.title} description={p.seo.description} schemaExtra={schemaExtra}>
+<PageLayout title={p.seo.title} description={p.seo.description} schemaExtra={schemaExtra} ogImage={await ogImage(entry.data.photo, 'top')}>
   <section class="intro">
     <div class="container">
       <div class="info">

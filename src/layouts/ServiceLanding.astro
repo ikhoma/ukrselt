@@ -19,6 +19,7 @@ import serviceReviews from '../content/reviews/services.uk.json';
 import ServiceBeforeAfter from '../components/ServiceBeforeAfter.astro';
 import type { ServiceLanding } from '../data/service-landings';
 import { breadcrumbSchema, type Crumb } from '../scripts/breadcrumbs';
+import { ogImage } from '../scripts/og';
 interface Props {
   service: ServiceLanding;
 }
@@ -35,7 +36,8 @@ const rows = prices.map((name) => {
   if (!item) throw new Error(`Немає в прайсі: ${name}`);
   return item;
 });
-const fromPrice = Number(rows[0].price.split('–')[0].trim()).toLocaleString('uk-UA');
+const minPrice = Number(rows[0].price.split('–')[0].trim());
+const fromPrice = minPrice.toLocaleString('uk-UA');
 
 const team = await getTeam(locale);
 
@@ -56,7 +58,29 @@ const cardSizes = '(max-width: 809.98px) calc(75vw - 28px), (max-width: 1199.98p
 <PageLayout
   title={`${title} — Ukrselt`}
   description={description}
-  schemaExtra={[breadcrumbSchema(crumbs)]}
+  ogImage={await ogImage(hero.src)}
+  schemaExtra={[
+    breadcrumbSchema(crumbs),
+    // Послуга клініки з ціною «від» (та сама, що в блоці ціни на сторінці, з прайсу).
+    {
+      '@type': 'Service',
+      name: crumbs[2].name,
+      description,
+      url: new URL(crumbs[2].path, 'https://ukrselt.com').href,
+      provider: { '@id': 'https://ukrselt.com/#clinic' },
+      areaServed: { '@type': 'City', name: 'Київ' },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'UAH',
+        priceSpecification: { '@type': 'PriceSpecification', minPrice, priceCurrency: 'UAH' },
+      },
+    },
+    // Часті питання — ті самі, що в блоці FAQ на сторінці.
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+    },
+  ]}
 >
   <section class="hero">
     <Lights size={400} top={61} offset={-360} />

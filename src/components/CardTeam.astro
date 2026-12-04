@@ -73,10 +73,14 @@ const { name, role, photo, photoAlt, href, moreLabel, moreAriaLabel, sizes } = A
     object-position: center top;
   }
   .info {
+    flex: 1 1 auto; /* картки в ряду однакової висоти → «Детальніше» внизу на одному рівні (рішення Івана 04.12) */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+  }
+  .info > :global(.btn-secondary) {
+    margin-top: auto;
   }
   .text {
     width: 100%;

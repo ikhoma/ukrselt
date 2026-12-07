@@ -483,6 +483,7 @@ import ButtonCta from './ButtonCta.astro';
         }
         const w = window as unknown as DL;
         (w.dataLayer ||= []).push({ event: 'form_submit', service: form.dataset.service });
+        (w as { posthog?: { capture: (e: string, p?: Record<string, unknown>) => void } }).posthog?.capture('form_submit', { service: form.dataset.service });
         setState('success');
         form.reset();
         startedAt = 0;

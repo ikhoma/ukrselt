@@ -12,3 +12,4 @@ Architecture Decision Records. Підстава: `docs/SPEC.md` v0.5, `docs/HAND
 | [0005](0005-animations.md) | Анімації: CSS + IntersectionObserver для появ, GSAP для скролу, пружини Framer як криві | Accepted |
 | [0006](0006-media-fonts.md) | Картинки WebP через astro:assets, Open Sans self-hosted | Accepted |
 | [0007](0007-third-party.md) | GTM, Hotjar, Google Maps | Accepted |
+| [0008](0008-posthog.md) | PostHog замість Hotjar | Accepted |

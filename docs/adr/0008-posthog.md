@@ -19,6 +19,19 @@
 - Подія `form_submit` з параметром `service` іде і в dataLayer (GTM), і в PostHog.
 - Hotjar прибраний з коду. Акаунт і зібрані дані Hotjar не видаляємо (потрібні для кейс-стаді «до/після»).
 
+## Таксономія подій (Іван, 07.12.2026)
+Код: `src/scripts/track.ts`. Події тільки в PostHog, крім `form_submit` (ще й у dataLayer для GTM).
+
+| Подія | Коли | Параметри |
+|---|---|---|
+| `booking_open` | відкрили вікно «Записатися» / «Замовити дзвінок» | `kind` (booking, callback), `source` (hero, floating, header, menu, price_search_empty або клас секції) |
+| `form_start` | перший фокус у формі запису | `service` |
+| `form_submit` | заявка відправлена | `service` |
+| `contact_click` | клік по телефону, Telegram, Viber, WhatsApp, пошті, Instagram, Facebook | `channel`, `target` (номер або адреса), `area` (header, footer, menu, клас секції) |
+| `section_view` | блок головної перетнув середину екрана (раз за перегляд) | `section` (hero, services, showcase_services, showcase_team, team_phone, benefits, testimonials, booking) |
+
+Глибину скролу (`$pageleave`), шляхи між сторінками (`$pageview`) і кліки (autocapture) PostHog збирає сам.
+
 ## Options Considered
 | | PostHog (обрано) | Mixpanel |
 |---|---|---|

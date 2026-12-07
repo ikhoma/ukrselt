@@ -338,6 +338,7 @@ import ButtonCta from './ButtonCta.astro';
 </style>
 
 <script>
+  import { track } from '../scripts/track';
   type DL = { dataLayer?: Record<string, unknown>[] };
   const digits = (v: string) => v.replace(/\D/g, '');
   /** Український номер: рівно 10 цифр після «+38» (маска поля); інші країни — 10–15 цифр. */
@@ -483,7 +484,7 @@ import ButtonCta from './ButtonCta.astro';
         }
         const w = window as unknown as DL;
         (w.dataLayer ||= []).push({ event: 'form_submit', service: form.dataset.service });
-        (w as { posthog?: { capture: (e: string, p?: Record<string, unknown>) => void } }).posthog?.capture('form_submit', { service: form.dataset.service });
+        track('form_submit', { service: form.dataset.service });
         setState('success');
         form.reset();
         startedAt = 0;

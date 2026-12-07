@@ -51,7 +51,6 @@ function channel(href: string): string | null {
 const HOME_SECTIONS: [string, string][] = [
   ['hero', '.hero'],
   ['services', '.home-services'],
-  ['showcase_services', '[data-showcase="services"]'],
   ['showcase_team', '[data-showcase="team"]'],
   ['team_phone', '.home-team-phone'],
   ['benefits', '.benefits--1'],

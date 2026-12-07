@@ -24,11 +24,11 @@
 
 | Подія | Коли | Параметри |
 |---|---|---|
-| `booking_open` | відкрили вікно «Записатися» / «Замовити дзвінок» | `kind` (booking, callback), `source` (hero, floating, header, menu, price_search_empty або клас секції) |
+| `booking_open` | відкрили вікно «Записатися» / «Замовити дзвінок» | `kind` (booking, callback), `source` (hero, floating, header, menu, price_search_empty або клас секції); на Контактах `area` = contacts_page |
 | `form_start` | перший фокус у формі запису | `service` |
 | `form_submit` | заявка відправлена | `service` |
 | `contact_click` | клік по телефону, Telegram, Viber, WhatsApp, пошті, Instagram, Facebook | `channel`, `target` (номер або адреса), `area` (header, footer, menu, клас секції) |
-| `section_view` | блок головної перетнув середину екрана (раз за перегляд) | `section` (hero, services, showcase_services, showcase_team, team_phone, benefits, testimonials, booking) |
+| `section_view` | блок головної перетнув середину екрана (раз за перегляд) | `section` (hero, services, showcase_team, team_phone, benefits, testimonials, booking) |
 
 Глибину скролу (`$pageleave`), шляхи між сторінками (`$pageview`) і кліки (autocapture) PostHog збирає сам.
 

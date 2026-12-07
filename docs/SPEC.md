@@ -176,7 +176,7 @@ Heading 1 на живому сайті не використовується (H1
 
 ### 4.0 Плавний скрол (Smooth Scroll, Lenis)
 На всіх сторінках (крім `/404`) працює Lenis через компонент Framer University «Smooth Scroll» (`<html class="lenis">`).
-- Параметр компонента `intensity: 30` → `new Lenis({ duration: intensity / 10 })` = **duration 3 с**.
+- Параметр компонента `intensity: 30` → `new Lenis({ duration: intensity / 10 })` = **duration 3 с**. Після запуску змінено на **2 с** (рішення Івана 07.12.2026).
 - Решта — значення Lenis за замовчуванням: `smoothWheel: true`, `syncTouch: false` (на тачскрінах нативний скрол), easing `t => Math.min(1, 1.001 - 2 ** (-10 * t))`.
 - При монтуванні: скрол на початок сторінки; елементам з `overflow: auto` і `#overlay` ставиться `data-lenis-prevent` (у них свій скрол).
 - Відтворюємо тим самим пакетом `lenis` з тими самими параметрами і зв'язуємо з GSAP ScrollTrigger (оновлення ScrollTrigger на подію скролу Lenis, один RAF через `gsap.ticker`), щоб паралакс і AnimationTimeline не смикались.

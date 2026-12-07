@@ -25,7 +25,7 @@ const touchOrPhone = window.matchMedia('(max-width: 809.98px), (pointer: coarse)
 const smooth = !document.documentElement.hasAttribute('data-no-smooth-scroll') && !touchOrPhone;
 let lenis: Lenis | null = null;
 if (smooth) {
-  lenis = new Lenis({ duration: 3, anchors: true });
+  lenis = new Lenis({ duration: 2, anchors: true }); // на Framer було 3 с (intensity 30); 2 с — рішення Івана 07.12
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis!.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);

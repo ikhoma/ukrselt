@@ -3,7 +3,7 @@
  * у GTM (dataLayer) — лише form_submit (Booking.astro), щоб не засмічувати контейнер реклами.
  *
  *  booking_open   відкрили вікно «Записатися» / «Замовити дзвінок»   kind, source
- *  form_start     почали заповнювати будь-яку форму запису             service
+ *  form_start     людина ввела перший символ у форму запису            service
  *  form_submit    заявка відправлена (Booking.astro)                  service
  *  contact_click  клік по телефону, месенджеру, пошті, соцмережі      channel, target, area
  *  section_view   блок головної дійшов до середини екрана (раз)       section
@@ -69,7 +69,11 @@ export function initTracking() {
   }, { capture: true });
 
   const started = new WeakSet<HTMLFormElement>();
-  document.addEventListener('focusin', (e) => {
+  // form_start — перший символ, який людина ввела сама. Фокус не рахуємо: Safari й автозаповнення
+  // ставлять його без участі людини (сесія 10.12 на «Вінірах»: form_start через 0,07 с після відкриття).
+  document.addEventListener('input', (e) => {
+    const ie = e as InputEvent;
+    if (!ie.isTrusted || !ie.inputType || ie.inputType === 'insertReplacementText') return; // автозаповнення
     const form = (e.target as Element).closest<HTMLFormElement>('form[data-booking-form]');
     if (!form || started.has(form)) return;
     started.add(form);

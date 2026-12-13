@@ -13,6 +13,22 @@ const redirects = {
   '/team/marahovich': { status: 301, destination: '/team' },
   // На живому сайті sitemap лежить на /sitemap.xml (вказаний у robots.txt і, ймовірно, у Search Console).
   '/sitemap.xml': { status: 301, destination: '/sitemap-index.xml' },
+  // Адреси старого (дофреймерівського) сайту, на які досі приходять відвідувачі: PostHog, 7–13.12.2026 (рішення Івана 13.12).
+  '/czeny': { status: 301, destination: '/price' },
+  '/category/uslugi': { status: 301, destination: '/services' },
+  '/category/vrachi': { status: 301, destination: '/team' },
+  '/category/otzyvy': { status: 301, destination: '/about-us' },
+  '/category/oborudovanie': { status: 301, destination: '/about-us' },
+  '/o-nas/vakansii': { status: 301, destination: '/about-us' },
+  '/o-nas/akczii': { status: 301, destination: '/price' },
+  '/rekomendaczii-onlajn': { status: 301, destination: '/contacts' },
+  '/uslugi/implantacziya': { status: 301, destination: '/services/implantaciya' },
+  '/uslugi/ortopediya': { status: 301, destination: '/services/koronky-ta-protezuvannya' },
+  '/vrachi/marahovich-anna-dmitrievna': { status: 301, destination: '/team' },
+  '/oborudovanie/apparat-air-flow': { status: 301, destination: '/services/profesiyna-gigiyena' },
+  '/oborudovanie/vario-surg-ot-nsk-yaponiya': { status: 301, destination: '/about-us' },
+  '/podusluga/therapyendodontics/hudozhestvennaya-restavracziya-zuba': { status: 301, destination: '/services/likuvannya-kariyesu' },
+  '/podusluga/therapyendodontics/endodontiya': { status: 301, destination: '/services' },
 };
 
 export default defineConfig({

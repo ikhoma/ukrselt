@@ -356,7 +356,6 @@ import ButtonCta from './ButtonCta.astro';
     const label = form.querySelector<HTMLElement>('[data-submit-label]')!;
     const elapsed = form.querySelector<HTMLInputElement>('[data-elapsed]')!;
     let startedAt = 0;
-    let resetTimer = 0;
 
     const setLabel = (text: string) => {
       label.textContent = text;
@@ -464,10 +463,6 @@ import ButtonCta from './ButtonCta.astro';
         // Демо (прототип): без відправки й без form_submit — лише показуємо сценарій.
         window.setTimeout(() => {
           setState('success');
-          form.reset();
-          startedAt = 0;
-          clearTimeout(resetTimer);
-          resetTimer = window.setTimeout(() => setState('idle'), 6000);
         }, 700);
         return;
       }
@@ -485,11 +480,9 @@ import ButtonCta from './ButtonCta.astro';
         const w = window as unknown as DL;
         (w.dataLayer ||= []).push({ event: 'form_submit', service: form.dataset.service });
         track('form_submit', { service: form.dataset.service });
+        // Успіх тримаємо до перезавантаження сторінки: форму не очищуємо, кнопка лишається «Дякуємо!» і неактивна.
+        // Раніше через 6 с форма поверталась порожньою, і люди надсилали заявку вдруге (PostHog, 14.12 і 28.12; рішення Івана 28.12).
         setState('success');
-        form.reset();
-        startedAt = 0;
-        clearTimeout(resetTimer);
-        resetTimer = window.setTimeout(() => setState('idle'), 6000);
       } catch {
         setState('idle');
         formError.hidden = false;

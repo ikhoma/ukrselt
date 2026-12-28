@@ -11,7 +11,24 @@ export const prerender = false;
 /** Мінімальний час від першої взаємодії з формою до відправки (мс). Швидше — позначка «можливо бот» (автозаповнення теж швидке, тож не відкидаємо). */
 const MIN_FILL_MS = 2500;
 
-type Result = { ok: boolean; status: number; dryRun?: boolean; error?: 'phone' | 'send' };
+type Result = { ok: boolean; status: number; dryRun?: boolean; error?: 'phone' | 'send' | 'origin' };
+
+/**
+ * Запит має прийти з нашої ж сторінки: браузер додає до POST заголовок Origin (запасний варіант Referer),
+ * і його хост має збігатися з хостом сайту. Прямі запити скриптів (curl, спамботи) без цих заголовків відхиляємо 403.
+ * Порівняння з Host, а не зі списком доменів: так працюють і ukrselt.com, і прев'ю Vercel, і localhost.
+ * Підробити заголовок можна, тож це захист лише від простих ботів; далі — Cloudflare Turnstile (рішення Івана 28.12).
+ */
+function sameOrigin(request: Request): boolean {
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? new URL(request.url).host;
+  const source = request.headers.get('origin') ?? request.headers.get('referer');
+  if (!source || source === 'null') return false;
+  try {
+    return new URL(source).host === host;
+  } catch {
+    return false;
+  }
+}
 
 const env = (k: string): string | undefined => (typeof process !== 'undefined' ? process.env[k] : undefined) ?? (import.meta.env as Record<string, string | undefined>)[k];
 
@@ -97,7 +114,10 @@ function htmlPage(r: Result) {
 export const POST: APIRoute = async ({ request }) => {
   let result: Result;
   try {
-    result = await handle(await request.formData());
+    if (!sameOrigin(request)) {
+      console.warn('[contact] blocked: not from site', request.headers.get('origin') ?? request.headers.get('referer') ?? '(no origin)');
+      result = { ok: false, status: 403, error: 'origin' };
+    } else result = await handle(await request.formData());
   } catch {
     result = { ok: false, status: 400, error: 'send' };
   }
